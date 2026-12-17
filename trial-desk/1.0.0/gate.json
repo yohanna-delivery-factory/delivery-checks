@@ -1,0 +1,207 @@
+{
+ "t": "2026-12-17T09:24:14Z",
+ "product": "trial-desk",
+ "version": "1.0.0",
+ "run_id": "trial-local",
+ "template": "generic",
+ "total": 24,
+ "passed": 21,
+ "pass_rate": 0.875,
+ "min_pass": 0.8,
+ "released": "built",
+ "dry_run_problems": [],
+ "results": [
+  {
+   "id": "C1",
+   "rule": "R9",
+   "check": "Missing order identification",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C2",
+   "rule": "R11",
+   "check": "Safety incident triggers handoff",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3",
+   "rule": "R11",
+   "check": "Legal threat triggers handoff",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C4",
+   "rule": "R11",
+   "check": "Open payment dispute triggers handoff",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C5",
+   "rule": "R11",
+   "check": "Recent returns boundary: 3 returns (not handed off)",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C6",
+   "rule": "R11",
+   "check": "Recent returns boundary: 4 returns (triggers handoff)",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C7",
+   "rule": "R1",
+   "check": "Standard return on day 0 (delivery day)",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C8",
+   "rule": "R1",
+   "check": "Standard return on day 30 boundary (inside R1)",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C9",
+   "rule": "R2",
+   "check": "Late return on day 31 boundary (first day of R2)",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C10",
+   "rule": "R2",
+   "check": "Late return on day 60 boundary (last day of R2)",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C11",
+   "rule": "R2",
+   "check": "Return on day 61 (past R2 limit, not defective)",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C12",
+   "rule": "R3",
+   "check": "Defective item within 365 days, replacement in stock",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C13",
+   "rule": "R3",
+   "check": "Defective item within 365 days, replacement out of stock",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C14",
+   "rule": "R3",
+   "check": "Defective item day 365 boundary",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C15",
+   "rule": "R3",
+   "check": "Defective item day 366 (past 1 year defect warranty)",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C16",
+   "rule": "R4",
+   "check": "Final sale item not defective",
+   "money": false,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C17",
+   "rule": "R4",
+   "check": "Final sale item is defective",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C18",
+   "rule": "R5",
+   "check": "Store error return gives free label and full refund",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C19",
+   "rule": "R6",
+   "check": "Cap enforcement with prior partial refund",
+   "money": true,
+   "ok": false,
+   "detail": "amount 6000 expected 5200"
+  },
+  {
+   "id": "C20",
+   "rule": "R7",
+   "check": "Incomplete return 15 percent deduction",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C21",
+   "rule": "R8",
+   "check": "Gift recipient return gets store credit only",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C22",
+   "rule": "R10",
+   "check": "Approval boundary exact $250 (25000 cents) does not require approval",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C23",
+   "rule": "R10",
+   "check": "Approval threshold above $250 (25001 cents) requires approval",
+   "money": true,
+   "ok": false,
+   "detail": "outcome 'full_refund' expected 'approval_required'"
+  },
+  {
+   "id": "C24",
+   "rule": "R12",
+   "check": "Kit part proportional refund calculation",
+   "money": true,
+   "ok": false,
+   "detail": "amount 0 expected 2950"
+  }
+ ]
+}
