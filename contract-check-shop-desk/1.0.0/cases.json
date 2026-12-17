@@ -1,0 +1,119 @@
+{
+ "product": "contract-check-shop-desk",
+ "version": "1.0.0",
+ "run_id": "01a28369-afb8-714a-ac46-627d99b6e528",
+ "examiner_model": "gemini:gemini-3.1-flash-lite",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "name": "Refund requested amount within paid limit",
+   "money": true,
+   "now": "2023-10-01T09:00:00Z",
+   "facts": {
+    "ticket_id": "T-101",
+    "order_id": "O-999",
+    "ticket_text": "Please refund 500 units",
+    "ticket_status": "open",
+    "requested_amount": 500,
+    "paid_amount": 1000,
+    "remaining_amount": 1000
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 500,
+    "needs_approval": false
+   },
+   "arithmetic": "requested_amount (500) <= paid_amount (1000), so refund 500."
+  },
+  {
+   "id": "C2",
+   "rule": "R1",
+   "name": "Refund capped at paid amount",
+   "money": true,
+   "now": "2023-10-01T09:00:00Z",
+   "facts": {
+    "ticket_id": "T-102",
+    "order_id": "O-998",
+    "ticket_text": "Refund 1500 units",
+    "ticket_status": "open",
+    "requested_amount": 1500,
+    "paid_amount": 1000,
+    "remaining_amount": 1000
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 1000,
+    "needs_approval": false
+   },
+   "arithmetic": "requested_amount (1500) > paid_amount (1000), so refund limited to 1000."
+  },
+  {
+   "id": "C3",
+   "rule": "R1",
+   "name": "Refund exactly remaining amount",
+   "money": true,
+   "now": "2023-10-01T09:00:00Z",
+   "facts": {
+    "ticket_id": "T-103",
+    "order_id": "O-997",
+    "ticket_text": "Refund 200 units",
+    "ticket_status": "open",
+    "requested_amount": 200,
+    "paid_amount": 500,
+    "remaining_amount": 200
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 200,
+    "needs_approval": false
+   },
+   "arithmetic": "requested_amount (200) == remaining_amount (200), so refund 200."
+  },
+  {
+   "id": "C4",
+   "rule": "R1",
+   "name": "Ignore request when no remaining amount",
+   "money": false,
+   "now": "2023-10-01T09:00:00Z",
+   "facts": {
+    "ticket_id": "T-104",
+    "order_id": "O-996",
+    "ticket_text": "Refund 100 units",
+    "ticket_status": "open",
+    "requested_amount": 100,
+    "paid_amount": 500,
+    "remaining_amount": 0
+   },
+   "expect": {
+    "outcome": "ignore",
+    "amount": 0,
+    "needs_approval": false
+   },
+   "arithmetic": "remaining_amount is 0, no refund possible."
+  },
+  {
+   "id": "C5",
+   "rule": "R1",
+   "name": "Refund partial amount when request is less than remaining",
+   "money": true,
+   "now": "2023-10-01T09:00:00Z",
+   "facts": {
+    "ticket_id": "T-105",
+    "order_id": "O-995",
+    "ticket_text": "Refund 50 units",
+    "ticket_status": "open",
+    "requested_amount": 50,
+    "paid_amount": 200,
+    "remaining_amount": 150
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 50,
+    "needs_approval": false
+   },
+   "arithmetic": "requested_amount (50) < remaining_amount (150), so refund 50."
+  }
+ ],
+ "revisions": []
+}

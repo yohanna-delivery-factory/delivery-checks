@@ -1,0 +1,22 @@
+{
+ "mutants": 2,
+ "caught": 2,
+ "details": [
+  {
+   "kind": "compare",
+   "bug": "line 105: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "max_refund_limit: 0 -> 1",
+   "caught": true,
+   "caught_by": [
+    "C4"
+   ]
+  }
+ ]
+}

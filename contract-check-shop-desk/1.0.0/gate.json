@@ -1,0 +1,55 @@
+{
+ "t": "2026-12-17T09:52:37Z",
+ "product": "contract-check-shop-desk",
+ "version": "1.0.0",
+ "run_id": "01a28369-afb8-714a-ac46-627d99b6e528",
+ "template": "generic",
+ "total": 5,
+ "passed": 4,
+ "pass_rate": 0.8,
+ "min_pass": 0.8,
+ "released": "built",
+ "dry_run_problems": [],
+ "results": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "check": "Refund requested amount within paid limit",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C2",
+   "rule": "R1",
+   "check": "Refund capped at paid amount",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3",
+   "rule": "R1",
+   "check": "Refund exactly remaining amount",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C4",
+   "rule": "R1",
+   "check": "Ignore request when no remaining amount",
+   "money": false,
+   "ok": false,
+   "detail": "outcome 'refund' expected 'ignore'"
+  },
+  {
+   "id": "C5",
+   "rule": "R1",
+   "check": "Refund partial amount when request is less than remaining",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
