@@ -1,0 +1,55 @@
+{
+ "t": "2026-12-17T09:53:57Z",
+ "product": "contract-check-shop-desk",
+ "version": "1.1.0",
+ "run_id": "01a28369-afb8-714a-ac46-627d99b6e528",
+ "template": "generic",
+ "total": 5,
+ "passed": 5,
+ "pass_rate": 1.0,
+ "min_pass": 0.8,
+ "released": "built",
+ "dry_run_problems": [],
+ "results": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "check": "Refund within limit before rule change",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C2",
+   "rule": "R1",
+   "check": "Refund exactly at limit before rule change",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C3",
+   "rule": "R1",
+   "check": "Refund capped at paid amount before rule change",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C4",
+   "rule": "R1",
+   "check": "Refund within limit after rule change requires approval",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C5",
+   "rule": "R1",
+   "check": "Refund exactly at limit after rule change requires approval",
+   "money": true,
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

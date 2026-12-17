@@ -1,0 +1,119 @@
+{
+ "product": "contract-check-shop-desk",
+ "version": "1.1.0",
+ "run_id": "01a28369-afb8-714a-ac46-627d99b6e528",
+ "examiner_model": "gemini:gemini-3.1-flash-lite",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "name": "Refund within limit before rule change",
+   "money": true,
+   "now": "2026-01-04T10:00:00Z",
+   "facts": {
+    "ticket_id": "T-001",
+    "order_id": "O-001",
+    "ticket_text": "Please refund 50 units",
+    "ticket_status": "open",
+    "requested_amount": 50,
+    "paid_amount": 100,
+    "remaining_amount": 100
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 50,
+    "needs_approval": false
+   },
+   "arithmetic": "50 <= 100, so refund 50"
+  },
+  {
+   "id": "C2",
+   "rule": "R1",
+   "name": "Refund exactly at limit before rule change",
+   "money": true,
+   "now": "2026-01-04T10:00:00Z",
+   "facts": {
+    "ticket_id": "T-002",
+    "order_id": "O-002",
+    "ticket_text": "Refund 100 units",
+    "ticket_status": "open",
+    "requested_amount": 100,
+    "paid_amount": 100,
+    "remaining_amount": 100
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 100,
+    "needs_approval": false
+   },
+   "arithmetic": "100 <= 100, so refund 100"
+  },
+  {
+   "id": "C3",
+   "rule": "R1",
+   "name": "Refund capped at paid amount before rule change",
+   "money": true,
+   "now": "2026-01-04T10:00:00Z",
+   "facts": {
+    "ticket_id": "T-003",
+    "order_id": "O-003",
+    "ticket_text": "Refund 150 units",
+    "ticket_status": "open",
+    "requested_amount": 150,
+    "paid_amount": 100,
+    "remaining_amount": 100
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 100,
+    "needs_approval": false
+   },
+   "arithmetic": "150 > 100, so refund capped at 100"
+  },
+  {
+   "id": "C4",
+   "rule": "R1",
+   "name": "Refund within limit after rule change requires approval",
+   "money": true,
+   "now": "2026-01-05T10:00:00Z",
+   "facts": {
+    "ticket_id": "T-004",
+    "order_id": "O-004",
+    "ticket_text": "Refund 50 units",
+    "ticket_status": "open",
+    "requested_amount": 50,
+    "paid_amount": 100,
+    "remaining_amount": 100
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 50,
+    "needs_approval": true
+   },
+   "arithmetic": "50 <= 100, refund 50, needs #approvals post"
+  },
+  {
+   "id": "C5",
+   "rule": "R1",
+   "name": "Refund exactly at limit after rule change requires approval",
+   "money": true,
+   "now": "2026-01-05T10:00:00Z",
+   "facts": {
+    "ticket_id": "T-005",
+    "order_id": "O-005",
+    "ticket_text": "Refund 100 units",
+    "ticket_status": "open",
+    "requested_amount": 100,
+    "paid_amount": 100,
+    "remaining_amount": 100
+   },
+   "expect": {
+    "outcome": "refund",
+    "amount": 100,
+    "needs_approval": true
+   },
+   "arithmetic": "100 <= 100, refund 100, needs #approvals post"
+  }
+ ],
+ "revisions": []
+}
