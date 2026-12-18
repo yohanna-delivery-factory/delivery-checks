@@ -1,0 +1,56 @@
+{
+ "mutants": 4,
+ "caught": 4,
+ "details": [
+  {
+   "kind": "compare",
+   "bug": "line 175: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C11",
+    "C12",
+    "C19",
+    "C20",
+    "C21"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 318: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C11",
+    "C12",
+    "C19",
+    "C20",
+    "C21"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 368: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C11",
+    "C12",
+    "C19",
+    "C20",
+    "C21"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "refund_approval_threshold: 4000 -> 8000",
+   "caught": true,
+   "caught_by": [
+    "C9",
+    "C11",
+    "C12",
+    "C14",
+    "C19",
+    "C20",
+    "C21"
+   ]
+  }
+ ]
+}
