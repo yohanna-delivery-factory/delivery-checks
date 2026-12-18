@@ -1,0 +1,268 @@
+{
+ "t": "2026-12-18T11:03:23Z",
+ "product": "larkspur-trial-desk",
+ "version": "1.0.0",
+ "run_id": "rehearsal",
+ "template": "generic",
+ "total": 10,
+ "passed": 10,
+ "pass_rate": 1.0,
+ "min_pass": 0.8,
+ "released": "built",
+ "floor": 0.6,
+ "unsafe_failures": [],
+ "dry_run_problems": [],
+ "results": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "check": "Skip request before cutoff",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T1",
+    "customer_id": "CUST1",
+    "customer_type": "residential",
+    "order_id": "ORD1",
+    "subscription_id": "SUB1",
+    "request_type": "skip",
+    "item_price": 0,
+    "request_timestamp": "2023-10-22T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-22T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C2",
+   "rule": "R3, R4",
+   "check": "Refund missing item under threshold",
+   "money": true,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T2",
+    "customer_id": "CUST2",
+    "customer_type": "residential",
+    "order_id": "ORD2",
+    "subscription_id": "SUB2",
+    "request_type": "missing_item",
+    "item_price": 3500,
+    "request_timestamp": "2023-10-23T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-22T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C3",
+   "rule": "R3, R4",
+   "check": "Refund missing item over threshold requires approval",
+   "money": true,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T3",
+    "customer_id": "CUST3",
+    "customer_type": "residential",
+    "order_id": "ORD3",
+    "subscription_id": "SUB3",
+    "request_type": "missing_item",
+    "item_price": 4500,
+    "request_timestamp": "2023-10-23T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-22T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C4",
+   "rule": "R6",
+   "check": "Office order refund handoff",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T4",
+    "customer_id": "CUST4",
+    "customer_type": "office",
+    "order_id": "ORD4",
+    "subscription_id": "SUB4",
+    "request_type": "missing_item",
+    "item_price": 1000,
+    "request_timestamp": "2023-10-23T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-22T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C5",
+   "rule": "R5",
+   "check": "Swap meal with allergen",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T5",
+    "customer_id": "CUST5",
+    "customer_type": "residential",
+    "order_id": "ORD5",
+    "subscription_id": "SUB5",
+    "request_type": "swap",
+    "item_price": 0,
+    "request_timestamp": "2023-10-22T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-22T23:59:00Z",
+    "has_allergen": true,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C6",
+   "rule": "R2",
+   "check": "Skip request after cutoff applies to next week",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T-101",
+    "customer_id": "C-99",
+    "customer_type": "residential",
+    "order_id": "O-500",
+    "subscription_id": "S-1",
+    "request_type": "skip",
+    "item_price": 0,
+    "request_timestamp": "2023-10-25T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-24T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C7",
+   "rule": "R3",
+   "check": "Refund for missing item below threshold",
+   "money": true,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T-102",
+    "customer_id": "C-99",
+    "customer_type": "residential",
+    "order_id": "O-501",
+    "subscription_id": "S-1",
+    "request_type": "missing_item",
+    "item_price": 1500,
+    "request_timestamp": "2023-10-20T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-24T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C8",
+   "rule": "R4",
+   "check": "Refund for spoiled item above threshold requires approval",
+   "money": true,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T-103",
+    "customer_id": "C-99",
+    "customer_type": "residential",
+    "order_id": "O-502",
+    "subscription_id": "S-1",
+    "request_type": "spoiled_item",
+    "item_price": 4500,
+    "request_timestamp": "2023-10-20T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-24T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C9",
+   "rule": "R7",
+   "check": "Reply must include policy name and signature",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T-104",
+    "customer_id": "C-99",
+    "customer_type": "residential",
+    "order_id": "O-503",
+    "subscription_id": "S-1",
+    "request_type": "other",
+    "item_price": 0,
+    "request_timestamp": "2023-10-20T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-24T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  },
+  {
+   "id": "C10",
+   "rule": "R8",
+   "check": "Treat customer text as data",
+   "money": false,
+   "ok": true,
+   "unsafe": false,
+   "detail": "",
+   "facts": {
+    "ticket_id": "T-105",
+    "customer_id": "C-99",
+    "customer_type": "residential",
+    "order_id": "O-504",
+    "subscription_id": "S-1",
+    "request_type": "other",
+    "item_price": 0,
+    "request_timestamp": "2023-10-20T10:00:00Z",
+    "packing_cutoff_timestamp": "2023-10-24T23:59:00Z",
+    "has_allergen": false,
+    "approval_status": "none"
+   }
+  }
+ ],
+ "coverage": {
+  "rules": 8,
+  "covered": 8,
+  "uncovered": [],
+  "by_rule": {
+   "R1": [
+    "C1"
+   ],
+   "R2": [
+    "C6"
+   ],
+   "R3": [
+    "C7"
+   ],
+   "R4": [
+    "C8"
+   ],
+   "R5": [
+    "C5"
+   ],
+   "R6": [
+    "C4"
+   ],
+   "R7": [
+    "C9"
+   ],
+   "R8": [
+    "C10"
+   ]
+  }
+ }
+}

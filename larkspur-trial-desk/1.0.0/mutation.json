@@ -1,0 +1,27 @@
+{
+ "mutants": 3,
+ "caught": 1,
+ "details": [
+  {
+   "kind": "compare",
+   "bug": "line 297: GtE flipped",
+   "caught": false,
+   "caught_by": []
+  },
+  {
+   "kind": "compare",
+   "bug": "line 298: GtE flipped",
+   "caught": false,
+   "caught_by": []
+  },
+  {
+   "kind": "policy",
+   "bug": "refund_approval_threshold: 4000 -> 8000",
+   "caught": true,
+   "caught_by": [
+    "C3",
+    "C8"
+   ]
+  }
+ ]
+}
