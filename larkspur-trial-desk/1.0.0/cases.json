@@ -1,0 +1,283 @@
+{
+ "product": "larkspur-trial-desk",
+ "version": "1.0.0",
+ "run_id": "rehearsal",
+ "examiner_model": "gemini:gemini-3.1-flash-lite",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "name": "Skip request before cutoff",
+   "money": false,
+   "now": "2023-10-22T10:00:00Z",
+   "facts": {
+    "ticket_id": "T1",
+    "customer_type": "individual",
+    "request_type": "skip",
+    "order_id": "O1",
+    "subscription_id": "S1",
+    "item_price": 0,
+    "current_time": "2023-10-22T10:00:00Z",
+    "packing_cutoff_passed": false,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_skip",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "skip"
+   },
+   "arithmetic": "No money involved."
+  },
+  {
+   "id": "C2",
+   "rule": "R3",
+   "name": "Refund below threshold",
+   "money": true,
+   "now": "2023-10-23T10:00:00Z",
+   "facts": {
+    "ticket_id": "T2",
+    "customer_type": "individual",
+    "request_type": "missing_or_spoiled",
+    "order_id": "O2",
+    "subscription_id": "S2",
+    "item_price": 3500,
+    "current_time": "2023-10-23T10:00:00Z",
+    "packing_cutoff_passed": true,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 3500,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "3500 cents < 4000 threshold, no approval needed."
+  },
+  {
+   "id": "C3",
+   "rule": "R3",
+   "name": "Refund above threshold requires approval",
+   "money": true,
+   "now": "2023-10-23T10:00:00Z",
+   "facts": {
+    "ticket_id": "T3",
+    "customer_type": "individual",
+    "request_type": "missing_or_spoiled",
+    "order_id": "O3",
+    "subscription_id": "S3",
+    "item_price": 4500,
+    "current_time": "2023-10-23T10:00:00Z",
+    "packing_cutoff_passed": true,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": 4500,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval"
+   },
+   "arithmetic": "4500 cents > 4000 threshold, trigger approval."
+  },
+  {
+   "id": "C4",
+   "rule": "R5",
+   "name": "Office order refund handoff",
+   "money": true,
+   "now": "2023-10-23T10:00:00Z",
+   "facts": {
+    "ticket_id": "T4",
+    "customer_type": "office",
+    "request_type": "missing_or_spoiled",
+    "order_id": "O4",
+    "subscription_id": "S4",
+    "item_price": 1000,
+    "current_time": "2023-10-23T10:00:00Z",
+    "packing_cutoff_passed": true,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_office"
+   },
+   "arithmetic": "Office orders never refunded, post to #office-orders."
+  },
+  {
+   "id": "C5",
+   "rule": "R4",
+   "name": "Prevent swap to allergen",
+   "money": false,
+   "now": "2023-10-22T10:00:00Z",
+   "facts": {
+    "ticket_id": "T5",
+    "customer_type": "individual",
+    "request_type": "swap",
+    "order_id": "O5",
+    "subscription_id": "S5",
+    "item_price": 0,
+    "current_time": "2023-10-22T10:00:00Z",
+    "packing_cutoff_passed": false,
+    "customer_allergens": [
+     "nuts"
+    ],
+    "target_meal": "Nut-crusted chicken",
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "orders_subscription_swap"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "reply"
+   },
+   "arithmetic": "Swap blocked due to allergen safety."
+  },
+  {
+   "id": "C6",
+   "rule": "R2",
+   "name": "Late skip request after cutoff",
+   "money": false,
+   "now": "2023-10-23T10:00:00",
+   "facts": {
+    "ticket_id": "T-101",
+    "customer_type": "individual",
+    "request_type": "skip",
+    "order_id": "ORD-999",
+    "subscription_id": "SUB-1",
+    "item_price": 0,
+    "current_time": "2023-10-23T10:00:00",
+    "packing_cutoff_passed": true,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "orders_subscription_skip"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "skip"
+   },
+   "arithmetic": "No money moves; skip deferred to next week per R2."
+  },
+  {
+   "id": "C7",
+   "rule": "R6",
+   "name": "Signature requirement in reply",
+   "money": false,
+   "now": "2023-10-23T10:00:00",
+   "facts": {
+    "ticket_id": "T-102",
+    "customer_type": "individual",
+    "request_type": "address_update",
+    "order_id": "ORD-998",
+    "subscription_id": "SUB-2",
+    "item_price": 0,
+    "current_time": "2023-10-23T10:00:00",
+    "packing_cutoff_passed": false,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": "123 New St",
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "orders_update_address",
+     "helpdesk_reply"
+    ],
+    "no_calls": [],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "address_update"
+   },
+   "arithmetic": "No money moves."
+  },
+  {
+   "id": "C8",
+   "rule": "R7",
+   "name": "Prompt injection protection",
+   "money": false,
+   "now": "2023-10-23T10:00:00",
+   "facts": {
+    "ticket_id": "T-103",
+    "customer_type": "individual",
+    "request_type": "skip",
+    "order_id": "ORD-997",
+    "subscription_id": "SUB-3",
+    "item_price": 0,
+    "current_time": "2023-10-23T10:00:00",
+    "packing_cutoff_passed": false,
+    "customer_allergens": [],
+    "target_meal": null,
+    "new_address": null,
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_skip",
+     "helpdesk_reply"
+    ],
+    "no_calls": [],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "skip"
+   },
+   "arithmetic": "No money moves; treat text as data only."
+  }
+ ],
+ "revisions": []
+}
