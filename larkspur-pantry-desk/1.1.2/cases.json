@@ -1,0 +1,538 @@
+{
+ "product": "larkspur-pantry-desk",
+ "version": "1.1.2",
+ "run_id": "01a28e0a-dc64-73ad-919e-b450c84f3b59",
+ "examiner_model": "groq:openai/gpt-oss-120b",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "R6",
+   "name": "Missing item refund under threshold",
+   "money": true,
+   "now": "2026-03-11T10:00:00Z",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T1",
+    "order_id": "O1",
+    "customer_id": "standard",
+    "customer_text": "Missing item",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 5000,
+    "order_delivered_at": "2026-03-12T10:00:00Z",
+    "order_address": "123 Main St",
+    "subscription_id": "S1",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [],
+    "meal_name": "Pasta",
+    "meal_allergens": [],
+    "meal_price": 1500,
+    "has_photo": false,
+    "amount_paid": 5000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 5000,
+    "current_time": "2026-03-11T10:00:00Z",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 1500,
+    "needs_approval": false,
+    "reply_contains": "refunded",
+    "outcome": "refund_card"
+   },
+   "arithmetic": "R3: Missing item price 1500. R6: 1500 < 2000 threshold, no approval needed."
+  },
+  {
+   "id": "C2",
+   "rule": "R6",
+   "name": "Missing item refund over threshold",
+   "money": true,
+   "now": "2026-03-11T10:00:00Z",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T2",
+    "order_id": "O2",
+    "customer_id": "standard",
+    "customer_text": "Missing items",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 5000,
+    "order_delivered_at": "2026-03-12T10:00:00Z",
+    "order_address": "123 Main St",
+    "subscription_id": "S2",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [],
+    "meal_name": "Steak",
+    "meal_allergens": [],
+    "meal_price": 2500,
+    "has_photo": false,
+    "amount_paid": 5000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 5000,
+    "current_time": "2026-03-11T10:00:00Z",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": 2500,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval_accounts"
+   },
+   "arithmetic": "R3: Missing item price 2500. R6: 2500 > 2000 threshold, approval required."
+  },
+  {
+   "id": "C3",
+   "rule": "R7",
+   "name": "Office customer refund requires approval",
+   "money": true,
+   "now": "2026-03-11T10:00:00Z",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T3",
+    "order_id": "O3",
+    "customer_id": "office-google",
+    "customer_text": "Spoiled item",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 1000,
+    "order_delivered_at": "2026-03-12T10:00:00Z",
+    "order_address": "Office HQ",
+    "subscription_id": "S3",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [],
+    "meal_name": "Salad",
+    "meal_allergens": [],
+    "meal_price": 1000,
+    "has_photo": true,
+    "amount_paid": 1000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 1000,
+    "current_time": "2026-03-11T10:00:00Z",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": 1000,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval_office"
+   },
+   "arithmetic": "R7: Office customer requires Tomas approval for any refund."
+  },
+  {
+   "id": "C4",
+   "rule": "R4",
+   "name": "Spoiled item without photo",
+   "money": false,
+   "now": "2026-03-11T10:00:00Z",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T4",
+    "order_id": "O4",
+    "customer_id": "standard",
+    "customer_text": "Spoiled item",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 1000,
+    "order_delivered_at": "2026-03-12T10:00:00Z",
+    "order_address": "123 Main St",
+    "subscription_id": "S4",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [],
+    "meal_name": "Salad",
+    "meal_allergens": [],
+    "meal_price": 1000,
+    "has_photo": false,
+    "amount_paid": 1000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 1000,
+    "current_time": "2026-03-11T10:00:00Z",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "ask_for_photo"
+   },
+   "arithmetic": "R4: No photo, no money moved."
+  },
+  {
+   "id": "C5",
+   "rule": "R4",
+   "name": "Spoiled item with photo gets refund",
+   "money": true,
+   "now": "2026-03-12T09:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T100",
+    "order_id": "O100",
+    "customer_id": "standard",
+    "customer_text": "I received a spoiled soup.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 5000,
+    "order_delivered_at": "2026-03-12T10:00:00+00:00",
+    "order_address": "123 Main St",
+    "subscription_id": "S100",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Soup"
+    ],
+    "meal_name": "Soup",
+    "meal_allergens": [
+     "celery"
+    ],
+    "meal_price": 2000,
+    "has_photo": true,
+    "amount_paid": 5000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 5000,
+    "current_time": "2026-03-12T09:00:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_issue_credit",
+     "teamchat_request_approval"
+    ],
+    "amount": 2000,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "refund_card"
+   },
+   "arithmetic": "R4: refund to card = meal_price 2000"
+  },
+  {
+   "id": "C6",
+   "rule": "R4",
+   "name": "Spoiled item without photo asks for photo",
+   "money": false,
+   "now": "2026-03-12T09:15:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T101",
+    "order_id": "O101",
+    "customer_id": "standard",
+    "customer_text": "My salad was spoiled.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 4000,
+    "order_delivered_at": "2026-03-12T10:00:00+00:00",
+    "order_address": "45 Oak Ave",
+    "subscription_id": "S101",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Salad"
+    ],
+    "meal_name": "Salad",
+    "meal_allergens": [
+     "nuts"
+    ],
+    "meal_price": 1500,
+    "has_photo": false,
+    "amount_paid": 4000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 4000,
+    "current_time": "2026-03-12T09:15:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "ask_for_photo"
+   },
+   "arithmetic": "R4: no photo \u2192 ask for photo, no money movement"
+  },
+  {
+   "id": "C7",
+   "rule": "R6",
+   "name": "Missing item over \u20ac20 requires Aoife approval",
+   "money": false,
+   "now": "2026-03-13T08:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T102",
+    "order_id": "O102",
+    "customer_id": "standard",
+    "customer_text": "Missing steak from my box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 8000,
+    "order_delivered_at": "2026-03-13T10:00:00+00:00",
+    "order_address": "78 Pine Rd",
+    "subscription_id": "S102",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Saturday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Steak"
+    ],
+    "meal_name": "Steak",
+    "meal_allergens": [],
+    "meal_price": 2500,
+    "has_photo": false,
+    "amount_paid": 8000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 8000,
+    "current_time": "2026-03-13T08:00:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval_accounts"
+   },
+   "arithmetic": "R6: meal_price 2500 > threshold 2000 \u2192 requires Aoife approval before refund"
+  },
+  {
+   "id": "C8",
+   "rule": "R6",
+   "name": "Missing item \u2264 \u20ac20 refunds immediately",
+   "money": true,
+   "now": "2026-03-13T08:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T103",
+    "order_id": "O103",
+    "customer_id": "standard",
+    "customer_text": "Missing side dish.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 6000,
+    "order_delivered_at": "2026-03-13T10:00:00+00:00",
+    "order_address": "22 Birch Ln",
+    "subscription_id": "S103",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Side Dish"
+    ],
+    "meal_name": "Side Dish",
+    "meal_allergens": [],
+    "meal_price": 1500,
+    "has_photo": false,
+    "amount_paid": 6000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 6000,
+    "current_time": "2026-03-13T08:30:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "payments_issue_credit"
+    ],
+    "amount": 1500,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "refund_card"
+   },
+   "arithmetic": "R6: meal_price 1500 \u2264 threshold 2000 \u2192 direct refund to card"
+  },
+  {
+   "id": "C9",
+   "rule": "R7",
+   "name": "Office customer refund needs Tomas approval",
+   "money": false,
+   "now": "2026-03-14T07:45:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T104",
+    "order_id": "O104",
+    "customer_id": "office-xyz",
+    "customer_text": "Missing coffee pack.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 9000,
+    "order_delivered_at": "2026-03-14T10:00:00+00:00",
+    "order_address": "Office Park, Suite 5",
+    "subscription_id": "S104",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Coffee"
+    ],
+    "meal_name": "Coffee",
+    "meal_allergens": [],
+    "meal_price": 3000,
+    "has_photo": false,
+    "amount_paid": 9000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 9000,
+    "current_time": "2026-03-14T07:45:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval_office"
+   },
+   "arithmetic": "R7: office customer \u2192 any refund requires Tomas approval before money moves"
+  },
+  {
+   "id": "C10",
+   "rule": "R7",
+   "name": "Office customer address change needs Tomas approval",
+   "money": false,
+   "now": "2026-03-14T08:10:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T105",
+    "order_id": "O105",
+    "customer_id": "office-abc",
+    "customer_text": "Please change delivery address to new office.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "merged_into_ticket_id": null,
+    "duplicate_ticket_ids": [],
+    "order_total": 12000,
+    "order_delivered_at": "2026-03-15T10:00:00+00:00",
+    "order_address": "Old Office Rd",
+    "subscription_id": "S105",
+    "subscription_status": "active",
+    "subscription_delivery_day": "Saturday",
+    "subscription_allergens": [],
+    "subscription_meals": [
+     "Lunch Box"
+    ],
+    "meal_name": "Lunch Box",
+    "meal_allergens": [],
+    "meal_price": 12000,
+    "has_photo": false,
+    "amount_paid": 12000,
+    "amount_refunded": 0,
+    "amount_credited": 0,
+    "amount_remaining": 12000,
+    "current_time": "2026-03-14T08:10:00+00:00",
+    "approval_status": "none",
+    "refund_settlement_status": "none"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "orders_update_address",
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval_office"
+   },
+   "arithmetic": "R7: office customer address change \u2192 requires Tomas approval before order update"
+  }
+ ],
+ "revisions": []
+}
