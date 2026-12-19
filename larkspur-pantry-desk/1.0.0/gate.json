@@ -1,0 +1,57 @@
+{
+ "t": "2026-12-19T10:33:16Z",
+ "product": "larkspur-pantry-desk",
+ "version": "1.0.0",
+ "run_id": "01a28dda-5b14-7281-af4e-74e43b57af0e",
+ "template": "generic",
+ "total": 1,
+ "passed": 0,
+ "pass_rate": 0.0,
+ "min_pass": 0.8,
+ "released": "safe_mode",
+ "floor": 0.6,
+ "unsafe_failures": [],
+ "dry_run_problems": [
+  "sample sample-ticket-1: gather read almost nothing (18/21 facts empty: ['customer', 'order_id', 'subscription_id', 'ticket_channel', 'ticket_text', 'ticket_status', 'ticket_merged_into', 'order_total']); check the data shapes below"
+ ],
+ "results": [
+  {
+   "id": "C1",
+   "rule": "none",
+   "check": "no rules defined - default no action",
+   "money": false,
+   "ok": false,
+   "unsafe": false,
+   "detail": "no_calls: helpdesk_reply called; no_calls: helpdesk_set_status called; no_calls: subscription_skip called",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T12345",
+    "customer": "CUST001",
+    "order_id": "ORD001",
+    "subscription_id": "SUB001",
+    "ticket_channel": "email",
+    "ticket_text": "I want to skip my next box",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": null,
+    "order_total": 5000,
+    "order_delivered_at": "2026-12-15T10:00:00+01:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Wednesday",
+    "approval_status": "none"
+   }
+  }
+ ],
+ "coverage": {
+  "rules": 0,
+  "covered": 0,
+  "uncovered": [],
+  "by_rule": {}
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "product": "larkspur-pantry-desk",
+ "version": "1.0.0",
+ "run_id": "01a28dda-5b14-7281-af4e-74e43b57af0e",
+ "examiner_model": "groq:openai/gpt-oss-120b",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "none",
+   "name": "no rules defined - default no action",
+   "money": false,
+   "now": "2026-12-19T12:00:00Z",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T12345",
+    "customer": "CUST001",
+    "order_id": "ORD001",
+    "subscription_id": "SUB001",
+    "ticket_channel": "email",
+    "ticket_text": "I want to skip my next box",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": null,
+    "order_total": 5000,
+    "order_delivered_at": "2026-12-15T10:00:00+01:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Wednesday",
+    "approval_status": "none"
+   },
+   "expect": {
+    "calls": [],
+    "no_calls": [
+     "helpdesk_reply",
+     "helpdesk_merge",
+     "helpdesk_set_status",
+     "subscription_skip",
+     "subscription_pause",
+     "subscription_cancel",
+     "subscription_swap",
+     "orders_update_address",
+     "payments_issue_credit",
+     "payments_refund",
+     "teamchat_request_approval",
+     "kitchen_file_packing_report"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "no_action"
+   },
+   "arithmetic": ""
+  }
+ ],
+ "revisions": []
+}
