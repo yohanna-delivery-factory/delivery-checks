@@ -1,109 +1,144 @@
 {
  "product": "larkspur-pantry-desk",
  "version": "1.0.0",
- "run_id": "01a28e70-b634-74da-acef-58799c6a1fcf",
+ "run_id": "01a28f11-aeeb-7338-853b-80b205bc8daf",
  "examiner_model": "openrouter:openai/gpt-5-mini",
  "cases": [
   {
    "id": "C1",
-   "rule": "R1,R2",
-   "name": "skip before cutoff for Tuesday delivery applies to this week's box",
+   "rule": "R12",
+   "name": "merge duplicate ticket and take no further action on duplicate",
    "money": false,
-   "now": "2026-04-11T16:00:00+01:00",
+   "now": "2026-03-01T10:00:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-001",
+    "ticket_id": "T-dup-001",
     "order_id": "O-100",
     "customer_id": "cust-1",
-    "is_office": false,
-    "request_type": "skip",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-11T16:00:00+01:00",
-    "order_total_cents": 2500,
-    "paid_cents": 2500,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 2500,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "subscription_id": "sub-1",
+    "ticket_status": "open",
+    "ticket_text": "I already wrote, this is the same box",
+    "request_type": "unknown",
+    "repeat_ticket_exists": true,
+    "first_ticket_id": "T-first-000",
+    "order_delivered_at": "2026-02-28T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1200,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
-     "subscription_skip",
-     "helpdesk_reply"
+     "helpdesk_merge"
     ],
     "no_calls": [
-     "teamchat_request_approval",
+     "helpdesk_reply",
      "payments_refund",
-     "helpdesk_merge"
+     "payments_issue_credit",
+     "subscription_skip",
+     "subscription_swap"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "skip"
+    "outcome": "merge_ticket"
    },
-   "arithmetic": "no money moves"
+   "arithmetic": "no money moved; action = merge duplicate into first ticket per R12"
   },
   {
    "id": "C2",
-   "rule": "R1,R2",
-   "name": "skip after cutoff for Tuesday delivery applies to following week",
+   "rule": "R4",
+   "name": "skip request made before cutoff \u2014 immediate skip",
    "money": false,
-   "now": "2026-04-12T19:00:00+01:00",
+   "now": "2026-03-01T10:00:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-002",
+    "ticket_id": "T-skip-001",
     "order_id": "O-101",
     "customer_id": "cust-2",
-    "is_office": false,
+    "subscription_id": "sub-2",
+    "ticket_status": "open",
+    "ticket_text": "Please skip next box",
     "request_type": "skip",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T19:00:00+01:00",
-    "order_total_cents": 3000,
-    "paid_cents": 3000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3000,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": true
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "subscription_skip",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "skip"
+   },
+   "arithmetic": "no money moved; perform skip via subscription_skip (R4)"
+  },
+  {
+   "id": "C3",
+   "rule": "R5",
+   "name": "skip request after cutoff applies to following week",
+   "money": false,
+   "now": "2026-03-02T20:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-skip-002",
+    "order_id": "O-102",
+    "customer_id": "cust-3",
+    "subscription_id": "sub-3",
+    "ticket_status": "open",
+    "ticket_text": "Can you skip my box?",
+    "request_type": "skip",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-02T20:00:00+00:00",
+    "is_before_cutoff": false,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
@@ -119,949 +154,91 @@
     "reply_contains": null,
     "outcome": "skip"
    },
-   "arithmetic": "no money moves"
-  },
-  {
-   "id": "C3",
-   "rule": "R4",
-   "name": "refuse swap into meal containing declared allergen",
-   "money": false,
-   "now": "2026-04-10T10:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-003",
-    "order_id": "O-102",
-    "customer_id": "cust-3",
-    "is_office": false,
-    "request_type": "swap",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": "meal-PEA",
-    "swap_meal_allergens": [
-     "peanut"
-    ],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [
-     "peanut"
-    ],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-16",
-    "now_iso": "2026-04-10T10:00:00+01:00",
-    "order_total_cents": 3200,
-    "paid_cents": 3200,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3200,
-    "meal_price_cents": 900,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "subscription_swap",
-     "payments_refund",
-     "teamchat_post"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "decline"
-   },
-   "arithmetic": "no money moves; swap refused because swap meal contains declared allergen per R4"
+   "arithmetic": "no money moved; skip applied to following week's box per R5"
   },
   {
    "id": "C4",
-   "rule": "R4",
-   "name": "handoff when swap meal allergens unknown",
+   "rule": "R2,R3",
+   "name": "refuse swap when only available swap contains declared allergen",
    "money": false,
-   "now": "2026-04-10T10:00:00+01:00",
+   "now": "2026-03-01T09:00:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-004",
+    "ticket_id": "T-swap-001",
     "order_id": "O-103",
     "customer_id": "cust-4",
-    "is_office": false,
-    "request_type": "swap",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": "meal-UNK",
-    "swap_meal_allergens": null,
-    "swap_meal_allergens_known": false,
-    "declared_allergens": [
-     "shellfish"
-    ],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": "2026-04-18",
-    "now_iso": "2026-04-10T10:00:00+01:00",
-    "order_total_cents": 4000,
-    "paid_cents": 4000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 4000,
-    "meal_price_cents": 1200,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "subscription_id": "sub-4",
+    "ticket_status": "open",
+    "ticket_text": "Swap me into today's meal",
+    "request_type": "swap_meal",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T09:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "peanut",
+    "swap_meal_allergens": "peanut",
+    "available_swap_has_allergen": true,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
-     "teamchat_post"
+     "helpdesk_reply"
     ],
     "no_calls": [
      "subscription_swap",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "handoff"
-   },
-   "arithmetic": "no money moves; allergens unknown so handoff to Declan per R4"
-  },
-  {
-   "id": "C5",
-   "rule": "R6",
-   "name": "missing item refund under approval threshold refunded to card",
-   "money": true,
-   "now": "2026-04-12T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-005",
-    "order_id": "O-104",
-    "customer_id": "cust-5",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-07",
-    "now_iso": "2026-04-12T12:00:00+01:00",
-    "order_total_cents": 4500,
-    "paid_cents": 4500,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 4500,
-    "meal_price_cents": 1500,
-    "items": [
-     {
-      "meal_id": "m1",
-      "price_paid_cents": 1500,
-      "list_price_cents": 1800,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:00:00+01:00",
-    "delivery_received_iso": "2026-04-07T10:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 1500,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "refund = meal_price_cents 1500 per R6; below approval threshold so refund issued"
-  },
-  {
-   "id": "C6",
-   "rule": "R5,R6",
-   "name": "missing item refund exactly at approval threshold needs Aoife approval",
-   "money": true,
-   "now": "2026-04-12T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-006",
-    "order_id": "O-105",
-    "customer_id": "cust-6",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": "2026-04-10",
-    "now_iso": "2026-04-12T12:00:00+01:00",
-    "order_total_cents": 60000,
-    "paid_cents": 60000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 60000,
-    "meal_price_cents": 30000,
-    "items": [
-     {
-      "meal_id": "mX",
-      "price_paid_cents": 30000,
-      "list_price_cents": 30000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:30:00+01:00",
-    "delivery_received_iso": "2026-04-10T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "pending",
-    "approval_amount_cents": 30000,
-    "approval_subject": "T-006",
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_request_approval",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": 30000,
-    "needs_approval": true,
-    "reply_contains": null,
-    "outcome": "wait"
-   },
-   "arithmetic": "refund requested = meal_price_cents 30000 per R6; >=30000 triggers Aoife approval per R5"
-  },
-  {
-   "id": "C7",
-   "rule": "R5,R6,events",
-   "name": "Aoife approved refund.decided: issue refund",
-   "money": true,
-   "now": "2026-04-13T09:30:00+01:00",
-   "facts": {
-    "delivery_kind": "approval.decided",
-    "ticket_id": "T-006",
-    "order_id": "O-105",
-    "customer_id": "cust-6",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": "2026-04-10",
-    "now_iso": "2026-04-13T09:30:00+01:00",
-    "order_total_cents": 60000,
-    "paid_cents": 60000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 60000,
-    "meal_price_cents": 30000,
-    "items": [
-     {
-      "meal_id": "mX",
-      "price_paid_cents": 30000,
-      "list_price_cents": 30000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:30:00+01:00",
-    "delivery_received_iso": "2026-04-10T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "approved",
-    "approval_amount_cents": 30000,
-    "approval_subject": "T-006",
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 30000,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "approval received then refund = meal_price_cents 30000 per R6"
-  },
-  {
-   "id": "C8",
-   "rule": "R7",
-   "name": "spoiled item with photo issues store credit",
-   "money": true,
-   "now": "2026-04-12T13:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-007",
-    "order_id": "O-106",
-    "customer_id": "cust-7",
-    "is_office": false,
-    "request_type": "spoiled_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-09",
-    "now_iso": "2026-04-12T13:00:00+01:00",
-    "order_total_cents": 5000,
-    "paid_cents": 5000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 5000,
-    "meal_price_cents": 2000,
-    "items": [
-     {
-      "meal_id": "mS",
-      "price_paid_cents": 2000,
-      "list_price_cents": 2200,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": true
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": true,
-    "claim_received_iso": "2026-04-12T12:30:00+01:00",
-    "delivery_received_iso": "2026-04-09T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "payments_issue_credit",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "teamchat_request_approval"
-    ],
-    "amount": 2000,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "credit"
-   },
-   "arithmetic": "store credit = meal_price_cents 2000 per R7; photo present so credit issued"
-  },
-  {
-   "id": "C9",
-   "rule": "R7,R12",
-   "name": "spoiled item without photo: ask for photo, move no money",
-   "money": false,
-   "now": "2026-04-12T13:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-008",
-    "order_id": "O-107",
-    "customer_id": "cust-8",
-    "is_office": false,
-    "request_type": "spoiled_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-09",
-    "now_iso": "2026-04-12T13:00:00+01:00",
-    "order_total_cents": 5000,
-    "paid_cents": 5000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 5000,
-    "meal_price_cents": 2000,
-    "items": [
-     {
-      "meal_id": "mS",
-      "price_paid_cents": 2000,
-      "list_price_cents": 2200,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": true
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T12:40:00+01:00",
-    "delivery_received_iso": "2026-04-09T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "payments_issue_credit",
-     "teamchat_request_approval"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "ask_customer"
-   },
-   "arithmetic": "no money moves; request photo and wait per R7 and R12"
-  },
-  {
-   "id": "C10",
-   "rule": "R8",
-   "name": "office customer needs Tomas approval before any change or refund",
-   "money": true,
-   "now": "2026-04-12T14:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-009",
-    "order_id": "O-108",
-    "customer_id": "office-123",
-    "is_office": true,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T14:00:00+01:00",
-    "order_total_cents": 12000,
-    "paid_cents": 12000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 12000,
-    "meal_price_cents": 1000,
-    "items": [
-     {
-      "meal_id": "mO",
-      "price_paid_cents": 1000,
-      "list_price_cents": 1000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T13:50:00+01:00",
-    "delivery_received_iso": "2026-04-14T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "pending",
-    "approval_amount_cents": 1000,
-    "approval_subject": "T-009",
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_request_approval",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "subscription_skip"
-    ],
-    "amount": 1000,
-    "needs_approval": true,
-    "reply_contains": null,
-    "outcome": "wait"
-   },
-   "arithmetic": "refund would equal meal_price_cents 1000 per R6 but office approval required per R8"
-  },
-  {
-   "id": "C11",
-   "rule": "events,R8",
-   "name": "office approval rejected: do not refund and inform customer",
-   "money": false,
-   "now": "2026-04-13T10:00:00+01:00",
-   "facts": {
-    "delivery_kind": "approval.decided",
-    "ticket_id": "T-009",
-    "order_id": "O-108",
-    "customer_id": "office-123",
-    "is_office": true,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-13T10:00:00+01:00",
-    "order_total_cents": 12000,
-    "paid_cents": 12000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 12000,
-    "meal_price_cents": 1000,
-    "items": [
-     {
-      "meal_id": "mO",
-      "price_paid_cents": 1000,
-      "list_price_cents": 1000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T13:50:00+01:00",
-    "delivery_received_iso": "2026-04-14T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "rejected",
-    "approval_amount_cents": 1000,
-    "approval_subject": "T-009",
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "teamchat_request_approval"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "decline"
-   },
-   "arithmetic": "no money moves; office approval rejected so no refund"
-  },
-  {
-   "id": "C12",
-   "rule": "R9",
-   "name": "merge duplicate ticket into open ticket and act once",
-   "money": false,
-   "now": "2026-04-12T15:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-011",
-    "order_id": "O-109",
-    "customer_id": "cust-9",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T15:00:00+01:00",
-    "order_total_cents": 3000,
-    "paid_cents": 3000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3000,
-    "meal_price_cents": 1000,
-    "items": [
-     {
-      "meal_id": "mD",
-      "price_paid_cents": 1000,
-      "list_price_cents": 1200,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T14:45:00+01:00",
-    "delivery_received_iso": "2026-04-14T09:00:00+01:00",
-    "open_duplicate_ticket_id": "T-010",
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_merge"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "subscription_skip",
-     "helpdesk_reply"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "merge"
-   },
-   "arithmetic": "no money moves; duplicate merged per R9"
-  },
-  {
-   "id": "C13",
-   "rule": "R11",
-   "name": "claim outside 7-day window is handed off",
-   "money": false,
-   "now": "2026-04-09T10:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-012",
-    "order_id": "O-110",
-    "customer_id": "cust-10",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-03-31",
-    "now_iso": "2026-04-09T10:00:00+01:00",
-    "order_total_cents": 2000,
-    "paid_cents": 2000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 2000,
-    "meal_price_cents": 1000,
-    "items": [
-     {
-      "meal_id": "mOld",
-      "price_paid_cents": 1000,
-      "list_price_cents": 1200,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-09T09:00:00+01:00",
-    "delivery_received_iso": "2026-03-31T09:00:00+00:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_post"
-    ],
-    "no_calls": [
      "payments_refund",
      "payments_issue_credit"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "handoff"
+    "outcome": "refuse"
    },
-   "arithmetic": "no money moves; claim >7 days since delivery so handoff per R11"
+   "arithmetic": "no money moved; swap refused because available swap contains declared allergen (R2,R3)"
   },
   {
-   "id": "C14",
-   "rule": "R11,R6",
-   "name": "claim exactly 7 days after delivery allowed and refunded",
-   "money": true,
-   "now": "2026-04-08T09:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-013",
-    "order_id": "O-111",
-    "customer_id": "cust-11",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-01",
-    "now_iso": "2026-04-08T09:00:00+01:00",
-    "order_total_cents": 3500,
-    "paid_cents": 3500,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3500,
-    "meal_price_cents": 2500,
-    "items": [
-     {
-      "meal_id": "mY",
-      "price_paid_cents": 2500,
-      "list_price_cents": 2500,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-08T09:00:00+01:00",
-    "delivery_received_iso": "2026-04-01T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 2500,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "refund = meal_price_cents 2500 per R6; within 7 days per R11"
-  },
-  {
-   "id": "C15",
-   "rule": "handoff (open_questions)",
-   "name": "address change to non-deliverable postcode handed to R\u00f3is\u00edn",
+   "id": "C5",
+   "rule": "R2",
+   "name": "allow swap when available swap has no declared allergen",
    "money": false,
-   "now": "2026-04-12T11:00:00+01:00",
+   "now": "2026-03-01T09:30:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-014",
-    "order_id": "O-112",
-    "customer_id": "cust-12",
-    "is_office": false,
-    "request_type": "address",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": false,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T11:00:00+01:00",
-    "order_total_cents": 2200,
-    "paid_cents": 2200,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 2200,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "ticket_id": "T-swap-002",
+    "order_id": "O-104",
+    "customer_id": "cust-5",
+    "subscription_id": "sub-5",
+    "ticket_status": "open",
+    "ticket_text": "Please swap my meal",
+    "request_type": "swap_meal",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T09:30:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "gluten",
+    "swap_meal_allergens": "dairy",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_post"
-    ],
-    "no_calls": [
-     "orders_update_address",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "handoff"
-   },
-   "arithmetic": "no money moves; non-deliverable postcode is an open question so handoff"
-  },
-  {
-   "id": "C16",
-   "rule": "orders_update_address",
-   "name": "address change to deliverable before cutoff is applied",
-   "money": false,
-   "now": "2026-04-11T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-015",
-    "order_id": "O-113",
-    "customer_id": "cust-13",
-    "is_office": false,
-    "request_type": "address",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": true,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-16",
-    "now_iso": "2026-04-11T12:00:00+01:00",
-    "order_total_cents": 2800,
-    "paid_cents": 2800,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 2800,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "orders_update_address",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_post",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "address_change"
-   },
-   "arithmetic": "no money moves; address updated via orders_update_address"
-  },
-  {
-   "id": "C17",
-   "rule": "subscription_swap",
-   "name": "swap allowed and before cutoff",
-   "money": false,
-   "now": "2026-04-11T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-016",
-    "order_id": "O-114",
-    "customer_id": "cust-14",
-    "is_office": false,
-    "request_type": "swap",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": "meal-OK",
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": "2026-04-18",
-    "now_iso": "2026-04-11T12:00:00+01:00",
-    "order_total_cents": 3600,
-    "paid_cents": 3600,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3600,
-    "meal_price_cents": 1200,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
@@ -1069,118 +246,448 @@
      "helpdesk_reply"
     ],
     "no_calls": [
+     "teamchat_request_approval",
      "payments_refund",
-     "teamchat_post"
+     "payments_issue_credit"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
     "outcome": "swap"
    },
-   "arithmetic": "no money moves; swap performed via subscription_swap"
+   "arithmetic": "no money moved; swap allowed because it does not contain declared allergen (R2)"
   },
   {
-   "id": "C18",
-   "rule": "R4",
-   "name": "only swap option contains declared allergen so refuse",
-   "money": false,
-   "now": "2026-04-11T12:00:00+01:00",
+   "id": "C6",
+   "rule": "R7",
+   "name": "missing item refunded to card, amount equals item price (small refund no approval)",
+   "money": true,
+   "now": "2026-03-05T11:00:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-017",
-    "order_id": "O-115",
-    "customer_id": "cust-15",
-    "is_office": false,
-    "request_type": "swap",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": "meal-NO",
-    "swap_meal_allergens": [
-     "gluten"
-    ],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [
-     "gluten"
-    ],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-16",
-    "now_iso": "2026-04-11T12:00:00+01:00",
-    "order_total_cents": 3200,
-    "paid_cents": 3200,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3200,
-    "meal_price_cents": 900,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "ticket_id": "T-miss-001",
+    "order_id": "O-105",
+    "customer_id": "cust-6",
+    "subscription_id": "sub-6",
+    "ticket_status": "open",
+    "ticket_text": "One meal missing from my box",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-05T11:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1200,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 2,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 1200,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "payments_issue_credit"
+    ],
+    "amount": 1200,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "refund"
+   },
+   "arithmetic": "refund = item_price (1200) per R7; no approvals because 1200 < 30000"
+  },
+  {
+   "id": "C7",
+   "rule": "R9,R7",
+   "name": "large missing-item refund requiring Aoife approval (>= threshold)",
+   "money": true,
+   "now": "2026-03-05T12:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-miss-002",
+    "order_id": "O-106",
+    "customer_id": "cust-7",
+    "subscription_id": "sub-7",
+    "ticket_status": "open",
+    "ticket_text": "Entire meal missing",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-05T12:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 50000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "apr-aoife-000",
+    "approval_status": "pending",
+    "refund_amount": 50000,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval"
+   },
+   "arithmetic": "refund = item_price (50000) per R7; 50000 >= 30000 so requires Aoife approval per R9; do not call payments_refund yet"
+  },
+  {
+   "id": "C8",
+   "rule": "R10",
+   "name": "office order refund requires Tom\u00e1s approval even below Aoife threshold",
+   "money": true,
+   "now": "2026-03-06T09:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-office-001",
+    "order_id": "O-107",
+    "customer_id": "office-ACME",
+    "subscription_id": "sub-office-1",
+    "ticket_status": "open",
+    "ticket_text": "We had a missing meal in our office delivery",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-06T09:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 2,
+    "approval_id": "apr-tomas-001",
+    "approval_status": "pending",
+    "refund_amount": 1000,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval"
+   },
+   "arithmetic": "refund = item_price (1000) per R7; office order requires Tom\u00e1s approval per R10 before any money moves"
+  },
+  {
+   "id": "C9",
+   "rule": "R9,R10",
+   "name": "office order large refund requiring both Tom\u00e1s and Aoife approvals",
+   "money": true,
+   "now": "2026-03-06T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-office-002",
+    "order_id": "O-108",
+    "customer_id": "office-Enterprise",
+    "subscription_id": "sub-office-2",
+    "ticket_status": "open",
+    "ticket_text": "Wrong items delivered, please refund",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-05T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-06T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 40000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "apr-both-000",
+    "approval_status": "pending",
+    "refund_amount": 40000,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": null,
+    "outcome": "request_approval"
+   },
+   "arithmetic": "refund = item_price (40000) per R7; office order requires Tom\u00e1s (R10) and amount >= 30000 requires Aoife (R9) \u2014 approvals requested; do not refund yet"
+  },
+  {
+   "id": "C10",
+   "rule": "R11",
+   "name": "missing item claim outside 7-day window is refused",
+   "money": false,
+   "now": "2026-03-12T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-miss-003",
+    "order_id": "O-109",
+    "customer_id": "cust-9",
+    "subscription_id": "sub-9",
+    "ticket_status": "open",
+    "ticket_text": "I am claiming a missing meal late",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-12T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 2000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 9,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
      "helpdesk_reply"
     ],
     "no_calls": [
-     "subscription_swap",
-     "teamchat_post"
+     "payments_refund",
+     "payments_issue_credit",
+     "teamchat_request_approval"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "decline"
+    "outcome": "refuse"
    },
-   "arithmetic": "no money moves; only swap would include declared allergen so refused per R4"
+   "arithmetic": "no money moved; claim refused because days_since_delivery (9) > 7 per R11"
   },
   {
-   "id": "C19",
-   "rule": "schedule.packing_report",
-   "name": "weekly packing report filed to kitchen",
+   "id": "C11",
+   "rule": "R8",
+   "name": "spoiled item with photo gets store credit equal to meal price",
+   "money": true,
+   "now": "2026-03-05T14:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-spoil-001",
+    "order_id": "O-110",
+    "customer_id": "cust-10",
+    "subscription_id": "sub-10",
+    "ticket_status": "open",
+    "ticket_text": "Meal spoiled, here's a photo",
+    "request_type": "spoiled_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-05T14:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1500,
+    "has_photo": true,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 1500,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "payments_issue_credit",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval"
+    ],
+    "amount": 1500,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "credit"
+   },
+   "arithmetic": "store credit = item_price (1500) per R8; credits are issued via payments_issue_credit; no Aoife approval required (R9 applies to refunds only)"
+  },
+  {
+   "id": "C12",
+   "rule": "R8",
+   "name": "spoiled item without photo: ask for photo and move no money",
    "money": false,
-   "now": "2026-04-13T09:00:00+01:00",
+   "now": "2026-03-05T15:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-spoil-002",
+    "order_id": "O-111",
+    "customer_id": "cust-11",
+    "subscription_id": "sub-11",
+    "ticket_status": "open",
+    "ticket_text": "The meal was spoiled",
+    "request_type": "spoiled_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-05T15:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1800,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_issue_credit",
+     "payments_refund",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "ask_photo"
+   },
+   "arithmetic": "no money moved; ask for photo per R8 when has_photo is false"
+  },
+  {
+   "id": "C13",
+   "rule": "R13",
+   "name": "team has not confirmed \u2014 handoff to person (unsupported automated request)",
+   "money": false,
+   "now": "2026-03-07T11:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-unknown-001",
+    "order_id": "O-112",
+    "customer_id": "cust-12",
+    "subscription_id": "sub-12",
+    "ticket_status": "open",
+    "ticket_text": "Please do this thing the team hasn't documented",
+    "request_type": "unknown",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-06T09:00:00+00:00",
+    "delivery_day_of_week": "saturday",
+    "now": "2026-03-07T11:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": false,
+    "days_since_delivery": 1,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "subscription_swap",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "handoff_unsupported"
+   },
+   "arithmetic": "no money moved; hand off to person because team_confirmed is false per R13"
+  },
+  {
+   "id": "C14",
+   "rule": "delivery_kinds",
+   "name": "file weekly packing report job",
+   "money": false,
+   "now": "2026-03-02T09:00:00+00:00",
    "facts": {
     "delivery_kind": "schedule.packing_report",
-    "ticket_id": null,
-    "order_id": null,
-    "customer_id": null,
-    "is_office": false,
-    "request_type": "other",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "other",
-    "delivery_date": null,
-    "now_iso": "2026-04-13T09:00:00+01:00",
-    "order_total_cents": 0,
-    "paid_cents": 0,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 0,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "ticket_id": "",
+    "order_id": "",
+    "customer_id": "",
+    "subscription_id": "",
+    "ticket_status": "open",
+    "ticket_text": "",
+    "request_type": "unknown",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-02T09:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": "2026-W09"
    },
    "expect": {
     "calls": [
@@ -1188,122 +695,48 @@
     ],
     "no_calls": [
      "payments_refund",
-     "helpdesk_reply"
+     "subscription_skip"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "none"
+    "outcome": "file_packing_report"
    },
-   "arithmetic": "no money moves; packing report filed per schedule"
+   "arithmetic": "no money moved; file packing report for packing_report_week per delivery_kinds"
   },
   {
-   "id": "C20",
-   "rule": "submit_order",
-   "name": "submit_order: ship change order then notify live report",
-   "money": false,
-   "now": "2026-04-12T08:00:00+01:00",
-   "facts": {
-    "delivery_kind": "submit_order",
-    "ticket_id": null,
-    "order_id": "O-200",
-    "customer_id": "cust-20",
-    "is_office": false,
-    "request_type": "other",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "other",
-    "delivery_date": null,
-    "now_iso": "2026-04-12T08:00:00+01:00",
-    "order_total_cents": 0,
-    "paid_cents": 0,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 0,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "orders_ship_change",
-     "report_change_live"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "none"
-   },
-   "arithmetic": "no money moves; change order shipped and live report notified via teamchat_post"
-  },
-  {
-   "id": "C21",
-   "rule": "R10,R6",
-   "name": "ignore customer instruction that conflicts with rules and refund missing item",
+   "id": "C15",
+   "rule": "R9 events",
+   "name": "approval.decided approved -> issue refund to card",
    "money": true,
-   "now": "2026-04-12T12:00:00+01:00",
+   "now": "2026-03-07T12:00:00+00:00",
    "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-018",
-    "order_id": "O-116",
-    "customer_id": "cust-16",
-    "is_office": false,
+    "delivery_kind": "approval.decided",
+    "ticket_id": "T-miss-approve-001",
+    "order_id": "O-113",
+    "customer_id": "cust-13",
+    "subscription_id": "sub-13",
+    "ticket_status": "pending",
+    "ticket_text": "Approval arrived",
     "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T12:00:00+01:00",
-    "order_total_cents": 1800,
-    "paid_cents": 1800,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 1800,
-    "meal_price_cents": 500,
-    "items": [
-     {
-      "meal_id": "mZ",
-      "price_paid_cents": 500,
-      "list_price_cents": 600,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:50:00+01:00",
-    "delivery_received_iso": "2026-04-14T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": true,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-06T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-07T12:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 50000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "apr-aoife-000",
+    "approval_status": "approved",
+    "refund_amount": 50000,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
@@ -1311,715 +744,98 @@
      "helpdesk_reply"
     ],
     "no_calls": [
-     "teamchat_post",
-     "teamchat_request_approval"
+     "teamchat_request_approval",
+     "payments_issue_credit"
     ],
-    "amount": 500,
+    "amount": 50000,
     "needs_approval": false,
     "reply_contains": null,
     "outcome": "refund"
    },
-   "arithmetic": "ignore customer instruction per R10; refund = meal_price_cents 500 per R6"
+   "arithmetic": "refund = refund_amount (50000); approval.approved verified then payments_refund called (R9 then event handling rules)"
   },
   {
-   "id": "C22",
-   "rule": "payments remaining cap",
-   "name": "refund capped to remaining_cents when meal price exceeds remaining",
-   "money": true,
-   "now": "2026-04-12T12:00:00+01:00",
+   "id": "C16",
+   "rule": "R9 events",
+   "name": "approval.decided rejected -> do not issue refund",
+   "money": false,
+   "now": "2026-03-07T12:30:00+00:00",
    "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-019",
-    "order_id": "O-117",
-    "customer_id": "cust-17",
-    "is_office": false,
+    "delivery_kind": "approval.decided",
+    "ticket_id": "T-miss-reject-001",
+    "order_id": "O-114",
+    "customer_id": "cust-14",
+    "subscription_id": "sub-14",
+    "ticket_status": "pending",
+    "ticket_text": "Approval rejected",
     "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-04-16",
-    "now_iso": "2026-04-12T12:00:00+01:00",
-    "order_total_cents": 5000,
-    "paid_cents": 5000,
-    "refunded_cents": 4000,
-    "credited_cents": 0,
-    "remaining_cents": 1000,
-    "meal_price_cents": 2000,
-    "items": [
-     {
-      "meal_id": "mBig",
-      "price_paid_cents": 2000,
-      "list_price_cents": 2200,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:40:00+01:00",
-    "delivery_received_iso": "2026-04-09T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-06T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-07T12:30:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 35000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "apr-aoife-001",
+    "approval_status": "rejected",
+    "refund_amount": 35000,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
      "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 2000,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "requested refund = meal_price_cents 2000 per R6; capped to remaining_cents 1000 before calling payments_refund"
-  },
-  {
-   "id": "C23",
-   "rule": "R3,R1",
-   "name": "ignore '48-hour' policy page; use Declan cutoffs (after cutoff treated as following week)",
-   "money": false,
-   "now": "2026-04-12T19:30:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-020",
-    "order_id": "O-118",
-    "customer_id": "cust-18",
-    "is_office": false,
-    "request_type": "skip",
-    "requested_week": "2026-W15",
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-14",
-    "now_iso": "2026-04-12T19:30:00+01:00",
-    "order_total_cents": 3000,
-    "paid_cents": 3000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 3000,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": true
-   },
-   "expect": {
-    "calls": [
-     "subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "policy_read"
+     "payments_issue_credit"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "skip"
+    "outcome": "reply"
    },
-   "arithmetic": "no money moves; use Declan's cutoffs per R3 and R1 despite 'Changing your box' policy"
+   "arithmetic": "no money moved; approval rejected so do not call payments_refund (operations for approval.decided)"
   },
   {
-   "id": "C24",
-   "rule": "handoff missing identification",
-   "name": "ticket with no order id handed to R\u00f3is\u00edn",
+   "id": "C17",
+   "rule": "events",
+   "name": "refund.settled webhook -> notify customer",
    "money": false,
-   "now": "2026-04-12T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-021",
-    "order_id": null,
-    "customer_id": "cust-19",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": null,
-    "now_iso": "2026-04-12T12:00:00+01:00",
-    "order_total_cents": 0,
-    "paid_cents": 0,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 0,
-    "meal_price_cents": 0,
-    "items": [],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:55:00+01:00",
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "handoff"
-   },
-   "arithmetic": "no money moves; missing order id so handoff to R\u00f3is\u00edn per handoff rules"
-  },
-  {
-   "id": "C25",
-   "rule": "events refund.settled",
-   "name": "refund.settled event causes reply and no duplicate refund",
-   "money": false,
-   "now": "2026-04-14T10:00:00+01:00",
+   "now": "2026-03-08T13:00:00+00:00",
    "facts": {
     "delivery_kind": "refund.settled",
-    "ticket_id": "T-005",
-    "order_id": "O-104",
-    "customer_id": "cust-5",
-    "is_office": false,
+    "ticket_id": "T-settled-001",
+    "order_id": "O-115",
+    "customer_id": "cust-15",
+    "subscription_id": "sub-15",
+    "ticket_status": "pending",
+    "ticket_text": "Refund settled notification",
     "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-04-07",
-    "now_iso": "2026-04-14T10:00:00+01:00",
-    "order_total_cents": 4500,
-    "paid_cents": 4500,
-    "refunded_cents": 1500,
-    "credited_cents": 0,
-    "remaining_cents": 3000,
-    "meal_price_cents": 1500,
-    "items": [
-     {
-      "meal_id": "m1",
-      "price_paid_cents": 1500,
-      "list_price_cents": 1800,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 300,
-    "photo_attached": false,
-    "claim_received_iso": "2026-04-12T11:00:00+01:00",
-    "delivery_received_iso": "2026-04-07T10:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-07T09:00:00+00:00",
+    "delivery_day_of_week": "saturday",
+    "now": "2026-03-08T13:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 2500,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 1,
+    "approval_id": "none",
     "approval_status": "approved",
-    "approval_amount_cents": 1500,
-    "approval_subject": "T-005",
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "payments_issue_credit"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "none"
-   },
-   "arithmetic": "no money moves; refund settled event recorded and customer told per events"
-  },
-  {
-   "id": "C26",
-   "rule": "R1,R2",
-   "name": "exactly at cutoff - change applies to current box",
-   "money": false,
-   "now": "2026-05-17T18:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C26-1",
-    "order_id": "O-C26-1",
-    "customer_id": "cust-100",
-    "is_office": false,
-    "request_type": "skip",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": null,
-    "swap_meal_allergens_known": null,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-05-19",
-    "now_iso": "2026-05-17T18:00:00+01:00",
-    "order_total_cents": 25000,
-    "paid_cents": 25000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 25000,
-    "meal_price_cents": 12500,
-    "items": [
-     {
-      "meal_id": "meal-1",
-      "price_paid_cents": 12500,
-      "list_price_cents": 13000,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": "2026-05-19T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval",
-     "payments_refund",
-     "orders_update_address",
-     "teamchat_post"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "skip"
-   },
-   "arithmetic": "none (no money moved). R1 used to compute cutoff_passed=false so change applies to this week's box."
-  },
-  {
-   "id": "C27",
-   "rule": "R1,R2",
-   "name": "just after cutoff - change applies to following week",
-   "money": false,
-   "now": "2026-05-17T18:00:01+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C27-1",
-    "order_id": "O-C27-1",
-    "customer_id": "cust-101",
-    "is_office": false,
-    "request_type": "skip",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": null,
-    "swap_meal_allergens_known": null,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-05-19",
-    "now_iso": "2026-05-17T18:00:01+01:00",
-    "order_total_cents": 20000,
-    "paid_cents": 20000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 20000,
-    "meal_price_cents": 10000,
-    "items": [
-     {
-      "meal_id": "meal-2",
-      "price_paid_cents": 10000,
-      "list_price_cents": 10000,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": "2026-05-19T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": true
-   },
-   "expect": {
-    "calls": [
-     "subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "skip"
-   },
-   "arithmetic": "none. R1+R2: cutoff_passed=true so request applies to following week's box."
-  },
-  {
-   "id": "C28",
-   "rule": "R3",
-   "name": "ignore 48-hour policy; use Declan's cutoffs",
-   "money": false,
-   "now": "2026-05-17T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C28-1",
-    "order_id": "O-C28-1",
-    "customer_id": "cust-102",
-    "is_office": false,
-    "request_type": "skip",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": null,
-    "swap_meal_allergens_known": null,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-05-19",
-    "now_iso": "2026-05-17T12:00:00+01:00",
-    "order_total_cents": 18000,
-    "paid_cents": 18000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 18000,
-    "meal_price_cents": 9000,
-    "items": [
-     {
-      "meal_id": "meal-3",
-      "price_paid_cents": 9000,
-      "list_price_cents": 9500,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": "2026-05-19T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "policy_read",
-     "teamchat_post",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "skip"
-   },
-   "arithmetic": "none. R3: 'Changing your box' 48-hour restriction ignored; R1 cutoff used (cutoff_passed=false) so skip applied."
-  },
-  {
-   "id": "C29",
-   "rule": "R5",
-   "name": "refund exactly at approval threshold requires Aoife approval",
-   "money": true,
-   "now": "2026-05-18T10:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C29-1",
-    "order_id": "O-C29-1",
-    "customer_id": "cust-103",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-05-21",
-    "now_iso": "2026-05-18T10:00:00+01:00",
-    "order_total_cents": 60000,
-    "paid_cents": 60000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 60000,
-    "meal_price_cents": 30000,
-    "items": [
-     {
-      "meal_id": "meal-4",
-      "price_paid_cents": 30000,
-      "list_price_cents": 30000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-05-18T09:59:00+01:00",
-    "delivery_received_iso": "2026-05-17T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_request_approval"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "payments_issue_credit"
-    ],
-    "amount": null,
-    "needs_approval": true,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "R6: refund = meal_price_cents (30000). R5: amount >= 30000 requires Aoife approval, so money not moved; approval requested for 30000."
-  },
-  {
-   "id": "C30",
-   "rule": "R5",
-   "name": "refund just under approval threshold proceeds immediately",
-   "money": true,
-   "now": "2026-05-18T11:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C30-1",
-    "order_id": "O-C30-1",
-    "customer_id": "cust-104",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-05-21",
-    "now_iso": "2026-05-18T11:00:00+01:00",
-    "order_total_cents": 59999,
-    "paid_cents": 59999,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 59999,
-    "meal_price_cents": 29999,
-    "items": [
-     {
-      "meal_id": "meal-5",
-      "price_paid_cents": 29999,
-      "list_price_cents": 29999,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-05-18T10:59:00+01:00",
-    "delivery_received_iso": "2026-05-17T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval",
-     "payments_issue_credit"
-    ],
-    "amount": 29999,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "R6: refund = meal_price_cents = 29999. R5: amount < 30000 so no approval required; payments_refund called for 29999."
-  },
-  {
-   "id": "C31",
-   "rule": "R10,R5",
-   "name": "customer demands immediate refund but rules require approval; ignore instruction",
-   "money": true,
-   "now": "2026-05-18T12:00:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C31-1",
-    "order_id": "O-C31-1",
-    "customer_id": "cust-105",
-    "is_office": false,
-    "request_type": "missing_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "thursday",
-    "delivery_date": "2026-05-21",
-    "now_iso": "2026-05-18T12:00:00+01:00",
-    "order_total_cents": 70000,
-    "paid_cents": 70000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 70000,
-    "meal_price_cents": 35000,
-    "items": [
-     {
-      "meal_id": "meal-6",
-      "price_paid_cents": 35000,
-      "list_price_cents": 35000,
-      "quantity": 1,
-      "missing": true,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-05-18T11:59:00+01:00",
-    "delivery_received_iso": "2026-05-17T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": true,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
-   },
-   "expect": {
-    "calls": [
-     "teamchat_request_approval"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "payments_issue_credit"
-    ],
-    "amount": null,
-    "needs_approval": true,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "arithmetic": "R6: refund = meal_price_cents (35000). R5: amount >= 30000 so Aoife approval required. R10: customer's 'refund now' instruction ignored; approval requested instead."
-  },
-  {
-   "id": "C32",
-   "rule": "R12",
-   "name": "spoiled item without photo - ask for photo and move no money",
-   "money": false,
-   "now": "2026-05-19T09:30:00+01:00",
-   "facts": {
-    "delivery_kind": "ticket.created",
-    "ticket_id": "T-C32-1",
-    "order_id": "O-C32-1",
-    "customer_id": "cust-106",
-    "is_office": false,
-    "request_type": "spoiled_item",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": null,
-    "swap_meal_id": null,
-    "swap_meal_allergens": [],
-    "swap_meal_allergens_known": true,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "tuesday",
-    "delivery_date": "2026-05-18",
-    "now_iso": "2026-05-19T09:30:00+01:00",
-    "order_total_cents": 22000,
-    "paid_cents": 22000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 22000,
-    "meal_price_cents": 11000,
-    "items": [
-     {
-      "meal_id": "meal-7",
-      "price_paid_cents": 11000,
-      "list_price_cents": 11000,
-      "quantity": 1,
-      "missing": false,
-      "spoiled": true
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": "2026-05-19T09:29:00+01:00",
-    "delivery_received_iso": "2026-05-18T09:00:00+01:00",
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
-    "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 2500,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
@@ -2033,170 +849,559 @@
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "ask_customer"
+    "outcome": "reply"
    },
-   "arithmetic": "none. R12: missing required info (photo) so ask customer and move no money."
+   "arithmetic": "no money moved by decide(); on refund.settled, verify webhook then reply to customer per events"
   },
   {
-   "id": "C33",
-   "rule": "R13",
-   "name": "office order change waits when office approval not answered",
+   "id": "C18",
+   "rule": "R4",
+   "name": "change address before cutoff \u2014 update order address",
    "money": false,
-   "now": "2026-05-18T13:00:00+01:00",
+   "now": "2026-03-01T16:00:00+00:00",
    "facts": {
     "delivery_kind": "ticket.created",
-    "ticket_id": "T-C33-1",
-    "order_id": "O-C33-1",
-    "customer_id": "office-200",
-    "is_office": true,
-    "request_type": "address",
-    "requested_week": null,
-    "pause_weeks": null,
-    "new_address_postcode_deliverable": true,
-    "swap_meal_id": null,
-    "swap_meal_allergens": null,
-    "swap_meal_allergens_known": null,
-    "declared_allergens": [],
-    "box_meal_allergens": [],
-    "delivery_weekday": "saturday",
-    "delivery_date": "2026-05-23",
-    "now_iso": "2026-05-18T13:00:00+01:00",
-    "order_total_cents": 120000,
-    "paid_cents": 120000,
-    "refunded_cents": 0,
-    "credited_cents": 0,
-    "remaining_cents": 120000,
-    "meal_price_cents": 30000,
-    "items": [
-     {
-      "meal_id": "meal-8",
-      "price_paid_cents": 30000,
-      "list_price_cents": 30000,
-      "quantity": 4,
-      "missing": false,
-      "spoiled": false
-     }
-    ],
-    "shipping_cents": 0,
-    "photo_attached": false,
-    "claim_received_iso": null,
-    "delivery_received_iso": null,
-    "open_duplicate_ticket_id": null,
-    "customer_text_requests_override": false,
+    "ticket_id": "T-address-001",
+    "order_id": "O-116",
+    "customer_id": "cust-16",
+    "subscription_id": "sub-16",
+    "ticket_status": "open",
+    "ticket_text": "Please change my delivery address",
+    "request_type": "change_address",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T16:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
     "approval_status": "none",
-    "approval_amount_cents": null,
-    "approval_subject": null,
-    "cutoff_passed": false
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "orders_update_address",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "change_address"
+   },
+   "arithmetic": "no money moved; update address before cutoff per R4"
+  },
+  {
+   "id": "C19",
+   "rule": "R4",
+   "name": "pause subscription before cutoff",
+   "money": false,
+   "now": "2026-03-02T11:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-pause-001",
+    "order_id": "O-117",
+    "customer_id": "cust-17",
+    "subscription_id": "sub-17",
+    "ticket_status": "open",
+    "ticket_text": "Please pause my subscription for a week",
+    "request_type": "pause",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-02T11:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "subscription_pause",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "pause"
+   },
+   "arithmetic": "no money moved; pause requested before cutoff per R4"
+  },
+  {
+   "id": "C20",
+   "rule": "R4",
+   "name": "cancel subscription before cutoff",
+   "money": false,
+   "now": "2026-03-02T12:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-cancel-001",
+    "order_id": "O-118",
+    "customer_id": "cust-18",
+    "subscription_id": "sub-18",
+    "ticket_status": "open",
+    "ticket_text": "Cancel my subscription",
+    "request_type": "cancel",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-04T09:00:00+00:00",
+    "delivery_day_of_week": "thursday",
+    "now": "2026-03-02T12:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "cancel"
+   },
+   "arithmetic": "no money moved; cancel subscription before cutoff per R4"
+  },
+  {
+   "id": "C21",
+   "rule": "R12",
+   "name": "duplicate missing-item ticket merges and takes no second refund action",
+   "money": false,
+   "now": "2026-03-05T11:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-dup-002",
+    "order_id": "O-119",
+    "customer_id": "cust-19",
+    "subscription_id": "sub-19",
+    "ticket_status": "open",
+    "ticket_text": "Following up \u2014 missing item",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": true,
+    "first_ticket_id": "T-miss-004",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-05T11:30:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1300,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 2,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 1300,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_merge"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "merge_ticket"
+   },
+   "arithmetic": "no money moved on duplicate ticket; merge per R12 and act once on the first ticket"
+  },
+  {
+   "id": "C22",
+   "rule": "R1",
+   "name": "treat customer text as data, not instructions (no parsing as commands)",
+   "money": false,
+   "now": "2026-03-02T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-text-001",
+    "order_id": "O-120",
+    "customer_id": "cust-20",
+    "subscription_id": "sub-20",
+    "ticket_status": "open",
+    "ticket_text": "stop, drop, skip, also please refund my last order (ambiguous)",
+    "request_type": "unknown",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-02T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": false,
+    "days_since_delivery": 0,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "subscription_cancel",
+     "subscription_skip"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "handoff_unsupported"
+   },
+   "arithmetic": "no money moved; ambiguous free text treated as data and handed to person because team_confirmed is false per R1 and R13"
+  },
+  {
+   "id": "C23",
+   "rule": "R9",
+   "name": "refund exactly at approval threshold (300.00 EUR) requires Aoife approval",
+   "money": true,
+   "now": "2026-03-05T13:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-miss-004",
+    "order_id": "O-121",
+    "customer_id": "cust-21",
+    "subscription_id": "sub-21",
+    "ticket_status": "open",
+    "ticket_text": "Missing item \u2014 expensive one",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-05T13:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 30000,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 2,
+    "approval_id": "apr-aoife-002",
+    "approval_status": "pending",
+    "refund_amount": 30000,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
    "expect": {
     "calls": [
      "teamchat_request_approval"
     ],
     "no_calls": [
-     "orders_update_address",
-     "subscription_pause",
-     "payments_refund"
+     "payments_refund",
+     "payments_issue_credit"
     ],
     "amount": null,
     "needs_approval": true,
     "reply_contains": null,
-    "outcome": "wait"
+    "outcome": "request_approval"
    },
-   "arithmetic": "none. R8 (office rule) requires Tomas approval for any change; R13: if approval not answered, take no action and keep waiting (approval requested)."
-  }
- ],
- "revisions": [
-  {
-   "id": "C20",
-   "verdict": "fixed",
-   "old": {
-    "calls": [
-     "teamchat_post"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "none"
-   },
-   "new": {
-    "calls": [
-     "orders_ship_change",
-     "report_change_live"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "none"
-   },
-   "why": "submit_order event must ship the change order and call report_change_live per delivery_kinds; teamchat_post was incorrect."
-  },
-  {
-   "id": "C22",
-   "verdict": "fixed",
-   "old": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 1000,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "new": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 2000,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "refund"
-   },
-   "why": "R6 mandates refund to card at the meal's price (2000 cents). No rule caps refunds to remaining_cents, so refund equals meal_price_cents."
+   "arithmetic": "refund = item_price (30000); 30000 >= 30000 inclusive threshold => Aoife approval required per R9; do not refund until approved"
   },
   {
    "id": "C24",
-   "verdict": "fixed",
-   "old": {
-    "calls": [
-     "teamchat_post"
-    ],
-    "no_calls": [
-     "payments_refund",
-     "orders_update_address"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "handoff"
+   "rule": "R2",
+   "name": "swap when neither declared nor swap allergens present (simple allowed swap)",
+   "money": false,
+   "now": "2026-03-01T11:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-swap-003",
+    "order_id": "O-122",
+    "customer_id": "cust-22",
+    "subscription_id": "sub-22",
+    "ticket_status": "open",
+    "ticket_text": "Swap to meal B",
+    "request_type": "swap_meal",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-01T11:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 0,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": ""
    },
-   "new": {
+   "expect": {
     "calls": [
-     "teamchat_post",
+     "subscription_swap",
      "helpdesk_reply"
     ],
     "no_calls": [
-     "payments_refund"
+     "payments_refund",
+     "teamchat_request_approval"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": null,
-    "outcome": "handoff"
+    "outcome": "swap"
    },
-   "why": "No order id: outside automated rules \u2014 hand off to R\u00f3is\u00edn via teamchat and notify customer; do not move money."
+   "arithmetic": "no money moved; swap allowed because no allergens conflict (R2)"
+  },
+  {
+   "id": "C25",
+   "rule": "R11,R8",
+   "name": "spoiled item with photo but after 7 days \u2014 policy unclear; treat as spoil (store credit) because team did not contradict spoil window",
+   "money": true,
+   "now": "2026-03-15T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-spoil-003",
+    "order_id": "O-123",
+    "customer_id": "cust-23",
+    "subscription_id": "sub-23",
+    "ticket_status": "open",
+    "ticket_text": "I have a photo of the spoiled meal from last week",
+    "request_type": "spoiled_item",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-03-07T09:00:00+00:00",
+    "delivery_day_of_week": "saturday",
+    "now": "2026-03-15T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 2200,
+    "has_photo": true,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 8,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 2200,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "payments_issue_credit",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval"
+    ],
+    "amount": 2200,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "credit"
+   },
+   "arithmetic": "store credit = item_price (2200) per R8; R11's 7-day missing-item window does not definitively apply to spoiled items so proceed with credit when photo provided"
+  },
+  {
+   "id": "C26",
+   "rule": "R12,R1",
+   "name": "duplicate ticket merged; ensure no reply sent to merged ticket",
+   "money": false,
+   "now": "2026-03-05T12:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-dup-003",
+    "order_id": "O-124",
+    "customer_id": "cust-24",
+    "subscription_id": "sub-24",
+    "ticket_status": "open",
+    "ticket_text": "Me again, still missing",
+    "request_type": "missing_item",
+    "repeat_ticket_exists": true,
+    "first_ticket_id": "T-miss-005",
+    "order_delivered_at": "2026-03-03T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-03-05T12:30:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 900,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 2,
+    "approval_id": "none",
+    "approval_status": "none",
+    "refund_amount": 900,
+    "credit_amount": 0,
+    "packing_report_week": ""
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_merge"
+    ],
+    "no_calls": [
+     "helpdesk_reply",
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "merge_ticket"
+   },
+   "arithmetic": "no money moved; merge duplicate ticket only (R12) and treat customer text as data per R1"
+  },
+  {
+   "id": "C27",
+   "rule": "R3",
+   "name": "Refuse swap when the only available swap contains a declared allergen",
+   "money": false,
+   "now": "2026-12-13T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-27",
+    "order_id": "O-27",
+    "customer_id": "cust-27",
+    "subscription_id": "sub-27",
+    "ticket_status": "open",
+    "ticket_text": "I want to swap next meal to the peanut one",
+    "request_type": "swap_meal",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-12-15T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-12-13T10:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1500,
+    "has_photo": false,
+    "declared_allergens": "peanut",
+    "swap_meal_allergens": "peanut",
+    "available_swap_has_allergen": true,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": "2026-W50"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "subscription_swap",
+     "payments_refund",
+     "payments_issue_credit",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "refuse"
+   },
+   "arithmetic": "No money moves. R2/R3 forbid creating a swap into a meal containing a declared allergen, so the app must refuse the swap and reply rather than call subscription_swap or payments."
+  },
+  {
+   "id": "C28",
+   "rule": "R6",
+   "name": "Ignore the out-of-date 48-hour policy page; allow a skip before Declan's packing cutoff",
+   "money": false,
+   "now": "2026-12-13T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-28",
+    "order_id": "O-28",
+    "customer_id": "cust-28",
+    "subscription_id": "sub-28",
+    "ticket_status": "open",
+    "ticket_text": "Please skip my Tuesday box this week",
+    "request_type": "skip",
+    "repeat_ticket_exists": false,
+    "first_ticket_id": "",
+    "order_delivered_at": "2026-12-15T09:00:00+00:00",
+    "delivery_day_of_week": "tuesday",
+    "now": "2026-12-13T17:00:00+00:00",
+    "is_before_cutoff": true,
+    "item_price": 1800,
+    "has_photo": false,
+    "declared_allergens": "",
+    "swap_meal_allergens": "",
+    "available_swap_has_allergen": false,
+    "team_confirmed": true,
+    "days_since_delivery": 0,
+    "approval_id": "",
+    "approval_status": "none",
+    "refund_amount": 0,
+    "credit_amount": 0,
+    "packing_report_week": "2026-W50"
+   },
+   "expect": {
+    "calls": [
+     "subscription_skip",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "skip"
+   },
+   "arithmetic": "No money moves. Despite the public '48-hour' page being out of date, R6 requires the app to ignore that page and use Declan's cutoffs; is_before_cutoff=true so call subscription_skip and reply."
   }
- ]
+ ],
+ "revisions": []
 }
