@@ -1,29 +1,50 @@
 {
- "mutants": 3,
- "caught": 3,
+ "mutants": 9,
+ "caught": 9,
  "details": [
   {
    "kind": "compare",
-   "bug": "line 177: GtE flipped",
+   "bug": "line 356: GtE flipped",
    "caught": true,
    "caught_by": [
-    "C6",
-    "C14",
-    "C15",
-    "C17",
-    "C18"
+    "C5",
+    "C11"
    ]
   },
   {
    "kind": "compare",
-   "bug": "line 485: GtE flipped",
+   "bug": "line 465: GtE flipped",
    "caught": true,
    "caught_by": [
-    "C6",
-    "C14",
-    "C15",
-    "C17",
-    "C18"
+    "C5",
+    "C11"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 466: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C5",
+    "C11"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 466: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C5",
+    "C11"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 471: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C5",
+    "C11"
    ]
   },
   {
@@ -31,11 +52,46 @@
    "bug": "refund_approval_threshold: 4000 -> 8000",
    "caught": true,
    "caught_by": [
-    "C6",
-    "C14",
-    "C15",
-    "C17",
-    "C18"
+    "C2",
+    "C5",
+    "C8",
+    "C10",
+    "C11",
+    "C19",
+    "C23"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "cutoff_tuesday_delivery_hhmm: 2359 -> 4718",
+   "caught": true,
+   "caught_by": [
+    "C2",
+    "C5",
+    "C11",
+    "C19"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "cutoff_thursday_delivery_hhmm: 2359 -> 4718",
+   "caught": true,
+   "caught_by": [
+    "C2",
+    "C5",
+    "C11",
+    "C19"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "packing_report_hhmm: 900 -> 1800",
+   "caught": true,
+   "caught_by": [
+    "C2",
+    "C5",
+    "C11",
+    "C19"
    ]
   }
  ]
