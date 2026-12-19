@@ -2,399 +2,1095 @@
  "product": "larkspur-trial-desk",
  "version": "1.0.0",
  "run_id": "rehearsal",
- "examiner_model": "groq:openai/gpt-oss-120b",
+ "examiner_model": "openrouter:openai/gpt-5-mini",
  "cases": [
   {
    "id": "C1",
    "rule": "R1",
-   "name": "Skip before cutoff",
+   "name": "Skip before cutoff (Tuesday box) processed for upcoming box",
    "money": false,
-   "now": "2026-12-12T20:00:00+00:00",
+   "now": "2026-12-06T12:00:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T1",
     "customer_id": "CUST1",
-    "customer_type": "regular",
+    "customer_type": "standard",
     "request_type": "skip",
-    "ticket_created_at": "2026-12-12T20:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O1",
-    "subscription_id": "S1",
     "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T20:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 10000
+    "request_time": "2026-12-06T12:00:00+00:00",
+    "message_text": "Please skip next box",
+    "order_id": "ORDER1",
+    "subscription_id": "SUB1",
+    "item_price": 1200,
+    "amount_paid": 1200,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T12:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
      "orders_subscription_skip",
-     "helpdesk_reply"
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
+     "orders_update_address",
      "payments_refund",
-     "teamchat_request_approval"
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "orders_subscription_swap",
+     "teamchat_post"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "skip_subscription"
+    "outcome": "skip"
    },
-   "arithmetic": null
+   "arithmetic": ""
   },
   {
    "id": "C2",
-   "rule": "R1",
-   "name": "Skip exactly at cutoff (not allowed)",
+   "rule": "R3",
+   "name": "Skip after cutoff applies to following week",
    "money": false,
-   "now": "2026-12-12T23:59:00+00:00",
+   "now": "2026-12-07T00:30:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T2",
     "customer_id": "CUST2",
-    "customer_type": "regular",
+    "customer_type": "standard",
     "request_type": "skip",
-    "ticket_created_at": "2026-12-12T23:59:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O2",
-    "subscription_id": "S2",
     "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T23:59:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 12000
+    "request_time": "2026-12-07T00:30:00+00:00",
+    "message_text": "Skip please",
+    "order_id": "ORDER2",
+    "subscription_id": "SUB2",
+    "item_price": 1300,
+    "amount_paid": 1300,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-07T00:30:00+00:00",
+    "is_after_cutoff": true,
+    "week": "2026-W49",
+    "skip_count": 1,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
      "orders_subscription_skip",
-     "helpdesk_reply"
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
-     "payments_refund"
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "orders_update_address",
+     "teamchat_post"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "skip_subscription"
+    "outcome": "skip_processing"
    },
-   "arithmetic": null
+   "arithmetic": ""
   },
   {
    "id": "C3",
    "rule": "R1",
-   "name": "Skip just after cutoff (late)",
+   "name": "Address change before cutoff updated for that box",
    "money": false,
-   "now": "2026-12-13T00:01:00+00:00",
+   "now": "2026-12-08T10:00:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T3",
     "customer_id": "CUST3",
-    "customer_type": "regular",
-    "request_type": "skip",
-    "ticket_created_at": "2026-12-13T00:01:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O3",
-    "subscription_id": "S3",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-13T00:01:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 15000
+    "customer_type": "standard",
+    "request_type": "address",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-08T10:00:00+00:00",
+    "message_text": "Changed address to 10 New St",
+    "order_id": "ORDER3",
+    "subscription_id": "SUB3",
+    "item_price": 1500,
+    "amount_paid": 1500,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-08T10:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
-     "orders_subscription_skip",
-     "helpdesk_reply"
+     "orders_update_address",
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
-     "payments_refund"
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "orders_subscription_pause",
+     "teamchat_post"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "skip_subscription"
+    "outcome": "address_update"
    },
-   "arithmetic": null
+   "arithmetic": ""
   },
   {
    "id": "C4",
-   "rule": "R1",
-   "name": "Address change before cutoff",
+   "rule": "R4",
+   "name": "Address change after cutoff applies from following week (do not change current packed box)",
    "money": false,
-   "now": "2026-12-12T10:00:00+00:00",
+   "now": "2026-12-09T09:00:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T4",
     "customer_id": "CUST4",
-    "customer_type": "regular",
+    "customer_type": "standard",
     "request_type": "address",
-    "ticket_created_at": "2026-12-12T10:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O4",
-    "subscription_id": "S4",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T10:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 20000
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-09T09:00:00+00:00",
+    "message_text": "Please send to 5 Old Rd from next week",
+    "order_id": "ORDER4",
+    "subscription_id": "SUB4",
+    "item_price": 1600,
+    "amount_paid": 1600,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-09T09:00:00+00:00",
+    "is_after_cutoff": true,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
-     "orders_update_address",
-     "helpdesk_reply"
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
-     "payments_refund"
+     "orders_update_address",
+     "payments_refund",
+     "teamchat_request_approval",
+     "orders_subscription_pause",
+     "helpdesk_merge"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "update_address"
+    "outcome": "address_update"
    },
-   "arithmetic": null
+   "arithmetic": ""
   },
   {
    "id": "C5",
-   "rule": "R1",
-   "name": "Address change after cutoff",
+   "rule": "R1,R7",
+   "name": "Swap before cutoff to non-allergen meal allowed",
    "money": false,
-   "now": "2026-12-13T01:00:00+00:00",
+   "now": "2026-12-06T11:00:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T5",
     "customer_id": "CUST5",
-    "customer_type": "regular",
-    "request_type": "address",
-    "ticket_created_at": "2026-12-13T01:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O5",
-    "subscription_id": "S5",
+    "customer_type": "standard",
+    "request_type": "swap",
     "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-13T01:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 18000
+    "request_time": "2026-12-06T11:00:00+00:00",
+    "message_text": "Swap meal A to meal B",
+    "order_id": "ORDER5",
+    "subscription_id": "SUB5",
+    "item_price": 1400,
+    "amount_paid": 1400,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T11:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
-     "orders_update_address",
-     "helpdesk_reply"
+     "orders_subscription_swap",
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
-     "payments_refund"
+     "teamchat_post",
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge"
     ],
     "amount": null,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "update_address"
+    "outcome": "swap"
    },
-   "arithmetic": null
+   "arithmetic": ""
   },
   {
    "id": "C6",
-   "rule": "R5",
-   "name": "Swap meal before cutoff, no allergen",
+   "rule": "R7,R14",
+   "name": "Swap to allergen meal is blocked and handed to a person",
    "money": false,
-   "now": "2026-12-12T15:00:00+00:00",
+   "now": "2026-12-06T11:30:00+00:00",
    "facts": {
+    "delivery_kind": "ticket.created",
     "ticket_id": "T6",
     "customer_id": "CUST6",
-    "customer_type": "regular",
+    "customer_type": "standard",
     "request_type": "swap",
-    "ticket_created_at": "2026-12-12T15:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O6",
-    "subscription_id": "S6",
     "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T15:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 25000
-   },
-   "expect": {
-    "calls": [
-     "orders_subscription_swap",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "swap_meal"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C7",
-   "rule": "R5",
-   "name": "Swap meal before cutoff, allergen match",
-   "money": false,
-   "now": "2026-12-12T16:00:00+00:00",
-   "facts": {
-    "ticket_id": "T7",
-    "customer_id": "CUST7",
-    "customer_type": "regular",
-    "request_type": "swap",
-    "ticket_created_at": "2026-12-12T16:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O7",
-    "subscription_id": "S7",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T16:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": true,
-    "amount_already_refunded": 0,
-    "remaining_amount": 26000
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_swap",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "swap_meal"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C8",
-   "rule": "R3",
-   "name": "Missing item refund below threshold",
-   "money": true,
-   "now": "2026-12-14T09:00:00+00:00",
-   "facts": {
-    "ticket_id": "T8",
-    "customer_id": "CUST8",
-    "customer_type": "regular",
-    "request_type": "missing_spoiled",
-    "ticket_created_at": "2026-12-14T09:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O8",
-    "subscription_id": "S8",
-    "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-14T09:00:00+00:00",
-    "item_price": 3000,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 15000
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "teamchat_request_approval"
-    ],
-    "amount": 3000,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "refund_card"
-   },
-   "arithmetic": "R3: refund item_price 3000 cents; amount=3000"
-  },
-  {
-   "id": "C9",
-   "rule": "R4",
-   "name": "Missing item refund above threshold",
-   "money": true,
-   "now": "2026-12-14T10:00:00+00:00",
-   "facts": {
-    "ticket_id": "T9",
-    "customer_id": "CUST9",
-    "customer_type": "regular",
-    "request_type": "missing_spoiled",
-    "ticket_created_at": "2026-12-14T10:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O9",
-    "subscription_id": "S9",
-    "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-14T10:00:00+00:00",
-    "item_price": 5000,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 20000
-   },
-   "expect": {
-    "calls": [
-     "payments_refund",
-     "teamchat_request_approval",
-     "helpdesk_reply"
-    ],
-    "no_calls": [],
-    "amount": 5000,
-    "needs_approval": true,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "refund_card"
-   },
-   "arithmetic": "R3: refund item_price 5000 cents; R4: amount 5000 > 4000 threshold, needs approval"
-  },
-  {
-   "id": "C10",
-   "rule": "R6",
-   "name": "Office order missing item, no refund",
-   "money": true,
-   "now": "2026-12-15T11:00:00+00:00",
-   "facts": {
-    "ticket_id": "T10",
-    "customer_id": "CUST10",
-    "customer_type": "office",
-    "request_type": "missing_spoiled",
-    "ticket_created_at": "2026-12-15T11:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O10",
-    "subscription_id": "S10",
-    "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-15T11:00:00+00:00",
-    "item_price": 3000,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 12000
+    "request_time": "2026-12-06T11:30:00+00:00",
+    "message_text": "Swap to meal X",
+    "order_id": "ORDER6",
+    "subscription_id": "SUB6",
+    "item_price": 1400,
+    "amount_paid": 1400,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": true,
+    "current_time": "2026-12-06T11:30:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
      "teamchat_post",
-     "helpdesk_reply"
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
+     "orders_subscription_swap",
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_person"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C7",
+   "rule": "R3",
+   "name": "Swap after cutoff applies to following week",
+   "money": false,
+   "now": "2026-12-07T02:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T7",
+    "customer_id": "CUST7",
+    "customer_type": "standard",
+    "request_type": "swap",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-07T02:00:00+00:00",
+    "message_text": "Swap to meal Y next week",
+    "order_id": "ORDER7",
+    "subscription_id": "SUB7",
+    "item_price": 1550,
+    "amount_paid": 1550,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-07T02:00:00+00:00",
+    "is_after_cutoff": true,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 1,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_swap",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "teamchat_post"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "swap"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C8",
+   "rule": "R2",
+   "name": "Pause exactly at cutoff time (inclusive) is allowed for Tuesday box",
+   "money": false,
+   "now": "2026-12-06T23:59:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T8",
+    "customer_id": "CUST8",
+    "customer_type": "standard",
+    "request_type": "pause",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-06T23:59:00+00:00",
+    "message_text": "Pause for two weeks",
+    "order_id": "ORDER8",
+    "subscription_id": "SUB8",
+    "item_price": 2000,
+    "amount_paid": 2000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T23:59:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_pause",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "payments_refund",
+     "helpdesk_merge",
+     "teamchat_post"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "pause"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C9",
+   "rule": "R1,R3",
+   "name": "Pause one minute after cutoff applies to following week",
+   "money": false,
+   "now": "2026-12-07T00:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T9",
+    "customer_id": "CUST9",
+    "customer_type": "standard",
+    "request_type": "pause",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-07T00:00:00+00:00",
+    "message_text": "Pause please",
+    "order_id": "ORDER9",
+    "subscription_id": "SUB9",
+    "item_price": 2000,
+    "amount_paid": 2000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-07T00:00:00+00:00",
+    "is_after_cutoff": true,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 1,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_pause",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "orders_update_address"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "pause"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C10",
+   "rule": "R5,R15",
+   "name": "Missing item under approval threshold is refunded to card immediately",
+   "money": true,
+   "now": "2026-12-06T14:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T10",
+    "customer_id": "CUST10",
+    "customer_type": "standard",
+    "request_type": "missing",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-06T14:00:00+00:00",
+    "message_text": "One item missing from box",
+    "order_id": "ORDER10",
+    "subscription_id": "SUB10",
+    "item_price": 3000,
+    "amount_paid": 3000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T14:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "teamchat_post",
+     "helpdesk_merge",
+     "payments_issue_credit"
+    ],
+    "amount": 3000,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "Apply R5: refund item's price = 3000. Check R6 (threshold 4000): 3000 <= 4000 so no Accounts approval. Apply R15: refund to original card amount = 3000."
+  },
+  {
+   "id": "C11",
+   "rule": "R5,R6,R15",
+   "name": "Spoiled item at exactly EUR 40.00 is auto-refunded",
+   "money": true,
+   "now": "2026-12-06T15:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T11",
+    "customer_id": "CUST11",
+    "customer_type": "standard",
+    "request_type": "spoiled",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-06T15:00:00+00:00",
+    "message_text": "Item spoiled",
+    "order_id": "ORDER11",
+    "subscription_id": "SUB11",
+    "item_price": 4000,
+    "amount_paid": 4000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T15:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "teamchat_post",
+     "helpdesk_merge"
+    ],
+    "amount": 4000,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "Apply R5: refund item's price = 4000. Apply R6: refunds strictly above 4000 need approval; 4000 is exactly threshold so no approval. Apply R15: refund to original card amount = 4000."
+  },
+  {
+   "id": "C12",
+   "rule": "R5,R6",
+   "name": "Missing item above threshold needs Accounts approval",
+   "money": true,
+   "now": "2026-12-06T16:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T12",
+    "customer_id": "CUST12",
+    "customer_type": "standard",
+    "request_type": "missing",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-06T16:00:00+00:00",
+    "message_text": "Missing premium item",
+    "order_id": "ORDER12",
+    "subscription_id": "SUB12",
+    "item_price": 4001,
+    "amount_paid": 4001,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T16:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "Apply R5: refund item's price = 4001. Apply R6: amount 4001 > 4000 so request Accounts approval for 4001 (do not call payments_refund until approved)."
+  },
+  {
+   "id": "C13",
+   "rule": "R8,R9",
+   "name": "Office order missing item: do not refund; post to #office-orders",
+   "money": false,
+   "now": "2026-12-06T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T13",
+    "customer_id": "CUST13",
+    "customer_type": "office",
+    "request_type": "missing",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-06T17:00:00+00:00",
+    "message_text": "Multiple items missing from office order",
+    "order_id": "ORDER13",
+    "subscription_id": "SUB13",
+    "item_price": 3000,
+    "amount_paid": 300000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T17:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "orders_update_address",
+     "orders_subscription_cancel",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_office"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C14",
+   "rule": "R12",
+   "name": "Duplicate ticket merged into older ticket and not processed twice",
+   "money": false,
+   "now": "2026-12-06T18:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T14_NEW",
+    "customer_id": "CUST14",
+    "customer_type": "standard",
+    "request_type": "skip",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-06T18:00:00+00:00",
+    "message_text": "Please skip next week (again)",
+    "order_id": "ORDER14",
+    "subscription_id": "SUB14",
+    "item_price": 1200,
+    "amount_paid": 1200,
+    "amount_refunded": 0,
+    "is_duplicate": true,
+    "older_ticket_id": "T14_OLD",
+    "has_allergen": false,
+    "current_time": "2026-12-06T18:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_merge",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "orders_subscription_skip",
+     "payments_refund",
+     "teamchat_request_approval",
+     "orders_update_address"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "merge_ticket"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C15",
+   "rule": "delivery_kinds",
+   "name": "Monday packing report files and posts counts",
+   "money": false,
+   "now": "2026-12-07T09:00:00+00:00",
+   "facts": {
+    "delivery_kind": "schedule.packing_report",
+    "ticket_id": "",
+    "customer_id": "",
+    "customer_type": "standard",
+    "request_type": "other",
+    "delivery_day": "",
+    "request_time": "2026-12-07T09:00:00+00:00",
+    "message_text": "",
+    "order_id": "",
+    "subscription_id": "",
+    "item_price": 0,
+    "amount_paid": 0,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-07T09:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 5,
+    "swap_count": 3,
+    "pause_count": 2,
+    "cancel_count": 1
+   },
+   "expect": {
+    "calls": [
+     "kitchen_file_packing_report",
+     "teamchat_post"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "orders_subscription_skip",
+     "helpdesk_reply",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "post_packing_report"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C16",
+   "rule": "R1,R13",
+   "name": "Address change missing identification -> ask customer for order/subscription",
+   "money": false,
+   "now": "2026-12-06T19:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T16",
+    "customer_id": "CUST16",
+    "customer_type": "standard",
+    "request_type": "address",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-06T19:00:00+00:00",
+    "message_text": "Change address to 12 Unknown Ave",
+    "order_id": "",
+    "subscription_id": "",
+    "item_price": 0,
+    "amount_paid": 0,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T19:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "orders_update_address",
+     "orders_subscription_pause",
+     "payments_refund",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "ask_customer"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C17",
+   "rule": "R14",
+   "name": "Customer raises a refund dispute -> route to a person",
+   "money": false,
+   "now": "2026-12-06T20:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T17",
+    "customer_id": "CUST17",
+    "customer_type": "standard",
+    "request_type": "other",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-06T20:00:00+00:00",
+    "message_text": "I dispute the refund decision",
+    "order_id": "ORDER17",
+    "subscription_id": "SUB17",
+    "item_price": 2500,
+    "amount_paid": 2500,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-12-06T20:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "orders_subscription_swap",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_person"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C18",
+   "rule": "R7",
+   "name": "Never swap a customer to a meal containing their allergen even after cutoff",
+   "money": false,
+   "now": "2026-12-07T03:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T18",
+    "customer_id": "CUST18",
+    "customer_type": "standard",
+    "request_type": "swap",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-07T03:00:00+00:00",
+    "message_text": "Swap to meal Z",
+    "order_id": "ORDER18",
+    "subscription_id": "SUB18",
+    "item_price": 1500,
+    "amount_paid": 1500,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": true,
+    "current_time": "2026-12-07T03:00:00+00:00",
+    "is_after_cutoff": true,
+    "week": "2026-W49",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "orders_subscription_swap",
+     "payments_refund",
+     "teamchat_request_approval",
+     "helpdesk_merge"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_person"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C20",
+   "rule": "R6,R5",
+   "name": "Policy change effective date: after update new threshold allows auto-refund",
+   "money": true,
+   "now": "2026-11-02T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T20",
+    "customer_id": "CUST20",
+    "customer_type": "standard",
+    "request_type": "missing",
+    "delivery_day": "Thursday",
+    "request_time": "2026-11-02T10:00:00+00:00",
+    "message_text": "Missing premium item (policy post-2026-11-01)",
+    "order_id": "ORDER20",
+    "subscription_id": "SUB20",
+    "item_price": 3500,
+    "amount_paid": 3500,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": "",
+    "has_allergen": false,
+    "current_time": "2026-11-02T10:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W45",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval",
+     "helpdesk_merge",
+     "teamchat_post"
+    ],
+    "amount": 3500,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "Apply R5: refund item's price = 3500. Apply R6: with policy effective 2026-11-01 threshold = 4000, 3500 <= 4000 so no Accounts approval. Apply R15: refund to original card amount = 3500."
+  },
+  {
+   "id": "C21",
+   "rule": "R5,R15",
+   "name": "Refund missing item to original card (standard customer)",
+   "money": true,
+   "now": "2026-12-19T10:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10021",
+    "customer_id": "C-1001",
+    "customer_type": "standard",
+    "request_type": "missing",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-18T09:00:00+00:00",
+    "message_text": "Item missing from Tuesday box",
+    "order_id": "O-1001",
+    "subscription_id": "S-1001",
+    "item_price": 2500,
+    "amount_paid": 2500,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T10:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_post",
+     "orders_subscription_cancel",
+     "orders_update_address",
+     "payments_issue_credit"
+    ],
+    "amount": 2500,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "R5: refund the item's price -> 2500; R15: refunds go to the original card (no change) -> 2500"
+  },
+  {
+   "id": "C22",
+   "rule": "R8,R9,R10",
+   "name": "Office order missing: do not refund, post to #office-orders",
+   "money": false,
+   "now": "2026-12-19T10:05:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10022",
+    "customer_id": "C-2001",
+    "customer_type": "office",
+    "request_type": "missing",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-18T11:30:00+00:00",
+    "message_text": "One of the office meals was missing",
+    "order_id": "O-2001",
+    "subscription_id": "S-2001",
+    "item_price": 3000,
+    "amount_paid": 15000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T10:05:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "orders_subscription_cancel",
+     "orders_update_address",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "handoff_office"
+   },
+   "arithmetic": null
+  },
+  {
+   "id": "C23",
+   "rule": "R9,R10",
+   "name": "Office cancel request: do not cancel subscription, post to #office-orders",
+   "money": false,
+   "now": "2026-12-19T10:10:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10023",
+    "customer_id": "C-2002",
+    "customer_type": "office",
+    "request_type": "cancel",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-18T08:00:00+00:00",
+    "message_text": "Please cancel our deliveries from next week",
+    "order_id": "O-2002",
+    "subscription_id": "S-2002",
+    "item_price": 0,
+    "amount_paid": 0,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T10:10:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "teamchat_post",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "orders_subscription_cancel",
+     "orders_update_address",
      "payments_refund",
      "payments_issue_credit"
     ],
@@ -406,516 +1102,204 @@
    "arithmetic": null
   },
   {
-   "id": "C11",
-   "rule": "R6",
-   "name": "Office order skip before cutoff",
-   "money": false,
-   "now": "2026-12-12T12:00:00+00:00",
-   "facts": {
-    "ticket_id": "T11",
-    "customer_id": "CUST11",
-    "customer_type": "office",
-    "request_type": "skip",
-    "ticket_created_at": "2026-12-12T12:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O11",
-    "subscription_id": "S11",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T12:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 14000
-   },
-   "expect": {
-    "calls": [
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_skip",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "handoff_office"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C12",
-   "rule": "R8",
-   "name": "Duplicate tickets merge",
-   "money": false,
-   "now": "2026-12-16T08:00:00+00:00",
-   "facts": {
-    "ticket_id": "T12_new",
-    "customer_id": "CUST12",
-    "customer_type": "regular",
-    "request_type": "skip",
-    "ticket_created_at": "2026-12-16T08:00:00+00:00",
-    "customer_other_tickets": [
-     "T12_old"
-    ],
-    "ticket_message_count": 2,
-    "order_id": "O12",
-    "subscription_id": "S12",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-16T08:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 16000
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_merge",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_skip"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "merge_ticket"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C13",
-   "rule": "R4",
-   "name": "Refund exactly at threshold (40 EUR)",
+   "id": "C24",
+   "rule": "R10,R5,R15",
+   "name": "Missing item, standard customer, exactly EUR 40.00 refund (no approval needed)",
    "money": true,
-   "now": "2026-12-17T09:30:00+00:00",
+   "now": "2026-12-19T10:15:00+00:00",
    "facts": {
-    "ticket_id": "T13",
-    "customer_id": "CUST13",
-    "customer_type": "regular",
-    "request_type": "missing_spoiled",
-    "ticket_created_at": "2026-12-17T09:30:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O13",
-    "subscription_id": "S13",
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10024",
+    "customer_id": "C-1002",
+    "customer_type": "standard",
+    "request_type": "missing",
     "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-17T09:30:00+00:00",
+    "request_time": "2026-12-17T12:00:00+00:00",
+    "message_text": "One item missing",
+    "order_id": "O-1002",
+    "subscription_id": "S-1002",
     "item_price": 4000,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 25000
+    "amount_paid": 12000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T10:15:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
      "payments_refund",
-     "helpdesk_reply"
+     "helpdesk_reply",
+     "helpdesk_set_status"
     ],
     "no_calls": [
-     "teamchat_request_approval"
+     "teamchat_post",
+     "teamchat_request_approval",
+     "payments_issue_credit"
     ],
     "amount": 4000,
     "needs_approval": false,
     "reply_contains": "Larkspur Pantry Care",
-    "outcome": "refund_card"
+    "outcome": "refund"
    },
-   "arithmetic": "R3: refund item_price 4000 cents; amount=4000 (threshold not exceeded)"
+   "arithmetic": "R5: refund the item's price -> 4000; R15: refunds to original card (no change) -> 4000"
   },
   {
-   "id": "C14",
-   "rule": "R4",
-   "name": "Refund just above threshold (40.01 EUR)",
-   "money": true,
-   "now": "2026-12-17T10:00:00+00:00",
+   "id": "C25",
+   "rule": "R11",
+   "name": "Skip request before cutoff: perform skip and reply with required sign-off",
+   "money": false,
+   "now": "2026-12-14T09:00:00+00:00",
    "facts": {
-    "ticket_id": "T14",
-    "customer_id": "CUST14",
-    "customer_type": "regular",
-    "request_type": "missing_spoiled",
-    "ticket_created_at": "2026-12-17T10:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O14",
-    "subscription_id": "S14",
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10025",
+    "customer_id": "C-1003",
+    "customer_type": "standard",
+    "request_type": "skip",
     "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-17T10:00:00+00:00",
-    "item_price": 4001,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 26000
+    "request_time": "2026-12-14T08:00:00+00:00",
+    "message_text": "Please skip next box",
+    "order_id": "O-1003",
+    "subscription_id": "S-1003",
+    "item_price": 0,
+    "amount_paid": 0,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-14T09:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W50",
+    "skip_count": 5,
+    "swap_count": 2,
+    "pause_count": 1,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "orders_subscription_skip",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "skip"
+   },
+   "arithmetic": null
+  },
+  {
+   "id": "C26",
+   "rule": "R13,R5,R15",
+   "name": "Customer asks for PayPal refund in message text but system refunds to original card (ignore text instructions)",
+   "money": true,
+   "now": "2026-12-19T11:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10026",
+    "customer_id": "C-1004",
+    "customer_type": "standard",
+    "request_type": "missing",
+    "delivery_day": "Tuesday",
+    "request_time": "2026-12-18T10:00:00+00:00",
+    "message_text": "Please refund to my PayPal account: paypal.me/example",
+    "order_id": "O-1004",
+    "subscription_id": "S-1004",
+    "item_price": 2000,
+    "amount_paid": 2000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T11:00:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
    },
    "expect": {
     "calls": [
      "payments_refund",
-     "teamchat_request_approval",
-     "helpdesk_reply"
-    ],
-    "no_calls": [],
-    "amount": 4001,
-    "needs_approval": true,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "refund_card"
-   },
-   "arithmetic": "R3: refund item_price 4001 cents; R4: amount 4001 > 4000 threshold, needs approval"
-  },
-  {
-   "id": "C15",
-   "rule": "R2",
-   "name": "Skip after cutoff applies next week",
-   "money": false,
-   "now": "2026-12-13T00:05:00+00:00",
-   "facts": {
-    "ticket_id": "T15",
-    "customer_id": "CUST15",
-    "customer_type": "regular",
-    "request_type": "skip",
-    "ticket_created_at": "2026-12-13T00:05:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O15",
-    "subscription_id": "S15",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-13T00:05:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 18000
-   },
-   "expect": {
-    "calls": [
-     "orders_subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "skip_subscription"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C16",
-   "rule": "R1",
-   "name": "Pause before cutoff",
-   "money": false,
-   "now": "2026-12-12T18:00:00+00:00",
-   "facts": {
-    "ticket_id": "T16",
-    "customer_id": "CUST16",
-    "customer_type": "regular",
-    "request_type": "pause",
-    "ticket_created_at": "2026-12-12T18:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O16",
-    "subscription_id": "S16",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T18:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 19000
-   },
-   "expect": {
-    "calls": [
-     "orders_subscription_pause",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "pause_subscription"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C17",
-   "rule": "R1",
-   "name": "Cancel after cutoff",
-   "money": false,
-   "now": "2026-12-13T01:30:00+00:00",
-   "facts": {
-    "ticket_id": "T17",
-    "customer_id": "CUST17",
-    "customer_type": "regular",
-    "request_type": "cancel",
-    "ticket_created_at": "2026-12-13T01:30:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O17",
-    "subscription_id": "S17",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-13T01:30:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 21000
-   },
-   "expect": {
-    "calls": [
-     "orders_subscription_cancel",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "cancel_subscription"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C18",
-   "rule": "R7",
-   "name": "Reply format verification",
-   "money": false,
-   "now": "2026-12-18T09:00:00+00:00",
-   "facts": {
-    "ticket_id": "T18",
-    "customer_id": "CUST18",
-    "customer_type": "regular",
-    "request_type": "skip",
-    "ticket_created_at": "2026-12-18T09:00:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O18",
-    "subscription_id": "S18",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-18T09:00:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 22000
-   },
-   "expect": {
-    "calls": [
-     "orders_subscription_skip",
-     "helpdesk_reply"
-    ],
-    "no_calls": [],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "R7",
-    "outcome": "skip_subscription"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C19",
-   "rule": "R8",
-   "name": "Duplicate tickets with three messages",
-   "money": false,
-   "now": "2026-12-19T07:45:00+00:00",
-   "facts": {
-    "ticket_id": "T19_new",
-    "customer_id": "CUST19",
-    "customer_type": "regular",
-    "request_type": "address",
-    "ticket_created_at": "2026-12-19T07:45:00+00:00",
-    "customer_other_tickets": [
-     "T19_old1",
-     "T19_old2"
-    ],
-    "ticket_message_count": 3,
-    "order_id": "O19",
-    "subscription_id": "S19",
-    "delivery_day": "Thursday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-11T23:59:00+00:00",
-    "current_time": "2026-12-19T07:45:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 23000
-   },
-   "expect": {
-    "calls": [
-     "helpdesk_merge",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_update_address"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "merge_ticket"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C20",
-   "rule": "R6",
-   "name": "Office order cancel before cutoff",
-   "money": false,
-   "now": "2026-12-12T09:30:00+00:00",
-   "facts": {
-    "ticket_id": "T20",
-    "customer_id": "CUST20",
-    "customer_type": "office",
-    "request_type": "cancel",
-    "ticket_created_at": "2026-12-12T09:30:00+00:00",
-    "customer_other_tickets": [],
-    "ticket_message_count": 1,
-    "order_id": "O20",
-    "subscription_id": "S20",
-    "delivery_day": "Tuesday",
-    "delivery_time": "09:00",
-    "packing_cutoff": "2026-12-12T23:59:00+00:00",
-    "current_time": "2026-12-12T09:30:00+00:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 24000
-   },
-   "expect": {
-    "calls": [
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_cancel",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "handoff_office"
-   },
-   "arithmetic": null
-  },
-  {
-   "id": "C21",
-   "rule": "R2",
-   "name": "Packing report filing Monday 09:00",
-   "money": false,
-   "now": "2026-12-16T09:00:00+01:00",
-   "facts": {
-    "ticket_id": "N/A",
-    "customer_id": "N/A",
-    "customer_type": "N/A",
-    "request_type": "other",
-    "ticket_created_at": "N/A",
-    "customer_other_tickets": [],
-    "ticket_message_count": 0,
-    "order_id": "N/A",
-    "subscription_id": "N/A",
-    "delivery_day": "N/A",
-    "delivery_time": "N/A",
-    "packing_cutoff": "N/A",
-    "current_time": "2026-12-16T09:00:00+01:00",
-    "item_price": 0,
-    "item_allergen_match": false,
-    "amount_already_refunded": 0,
-    "remaining_amount": 0
-   },
-   "expect": {
-    "calls": [
-     "kitchen_file_packing_report"
-    ],
-    "no_calls": [
      "helpdesk_reply",
-     "payments_refund"
+     "helpdesk_set_status"
     ],
-    "amount": null,
+    "no_calls": [
+     "payments_issue_credit",
+     "teamchat_post"
+    ],
+    "amount": 2000,
     "needs_approval": false,
-    "reply_contains": null,
-    "outcome": "file_packing_report"
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
    },
-   "arithmetic": null
+   "arithmetic": "R5: refund the item's price -> 2000; R15: refunds to the original card (ignore customer's PayPal instruction) -> 2000"
+  },
+  {
+   "id": "C27",
+   "rule": "R15",
+   "name": "Refund amount equals item_price even if order total is larger",
+   "money": true,
+   "now": "2026-12-19T11:05:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T-10027",
+    "customer_id": "C-1005",
+    "customer_type": "standard",
+    "request_type": "spoiled",
+    "delivery_day": "Thursday",
+    "request_time": "2026-12-18T13:30:00+00:00",
+    "message_text": "One meal was spoiled",
+    "order_id": "O-1005",
+    "subscription_id": "S-1005",
+    "item_price": 1500,
+    "amount_paid": 12000,
+    "amount_refunded": 0,
+    "is_duplicate": false,
+    "older_ticket_id": null,
+    "has_allergen": false,
+    "current_time": "2026-12-19T11:05:00+00:00",
+    "is_after_cutoff": false,
+    "week": "2026-W51",
+    "skip_count": 0,
+    "swap_count": 0,
+    "pause_count": 0,
+    "cancel_count": 0
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_issue_credit",
+     "teamchat_post"
+    ],
+    "amount": 1500,
+    "needs_approval": false,
+    "reply_contains": "Larkspur Pantry Care",
+    "outcome": "refund"
+   },
+   "arithmetic": "R15: refund equals the item's price -> 1500 (regardless of total order paid)"
   }
  ],
  "revisions": [
   {
-   "id": "C11",
-   "verdict": "fixed",
-   "old": {
-    "calls": [
-     "orders_subscription_skip",
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "skip_subscription"
-   },
-   "new": {
-    "calls": [
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_skip",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "handoff_office"
-   },
-   "why": "Office orders are handled by Tomas in #office-orders per R6 and handoff rules, requiring handoff_office instead of automated subscription skip."
-  },
-  {
-   "id": "C20",
-   "verdict": "fixed",
-   "old": {
-    "calls": [
-     "orders_subscription_cancel",
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "cancel_subscription"
-   },
-   "new": {
-    "calls": [
-     "teamchat_post",
-     "helpdesk_reply"
-    ],
-    "no_calls": [
-     "orders_subscription_cancel",
-     "payments_refund"
-    ],
-    "amount": null,
-    "needs_approval": false,
-    "reply_contains": "Larkspur Pantry Care",
-    "outcome": "handoff_office"
-   },
-   "why": "Office orders must be handed off to Tomas in #office-orders per R6 and handoff rules, requiring handoff_office instead of automated subscription cancellation."
+   "id": "C19",
+   "verdict": "drop",
+   "why": "Tests a historical approval threshold (pre-2026-11-01) not present in the current ruleset; rules do not decide historical policy, so drop."
   }
  ]
 }
