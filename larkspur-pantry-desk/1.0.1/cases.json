@@ -1,0 +1,1397 @@
+{
+ "product": "larkspur-pantry-desk",
+ "version": "1.0.1",
+ "run_id": "01a28dda-5b14-7281-af4e-74e43b57af0e",
+ "examiner_model": "groq:openai/gpt-oss-120b",
+ "cases": [
+  {
+   "id": "C1",
+   "rule": "R1",
+   "name": "Allergen present blocks packing",
+   "money": false,
+   "now": "2023-01-02T12:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T001",
+    "order_id": "O001",
+    "customer": "cust-123",
+    "customer_allergens": "peanuts",
+    "meal_ingredients": "chicken,peanuts,broccoli",
+    "subscription_id": "S001",
+    "ticket_channel": "email",
+    "ticket_text": "I received a box with peanuts but I'm allergic.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 5000,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 5000,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "allergen"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "We cannot pack a meal containing your allergen",
+    "outcome": "reply"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C2",
+   "rule": "R1",
+   "name": "No allergen present proceeds normally",
+   "money": false,
+   "now": "2023-01-02T12:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T002",
+    "order_id": "O002",
+    "customer": "cust-124",
+    "customer_allergens": "peanuts",
+    "meal_ingredients": "chicken,carrots,broccoli",
+    "subscription_id": "S002",
+    "ticket_channel": "chat",
+    "ticket_text": "Everything looks good.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 4500,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 4500,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 4500,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund",
+     "payments_issue_credit",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your request has been noted",
+    "outcome": "reply"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C3",
+   "rule": "R2",
+   "name": "Missing item refund to card (non\u2011office)",
+   "money": true,
+   "now": "2023-01-02T13:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T003",
+    "order_id": "O003",
+    "customer": "cust-125",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S003",
+    "ticket_channel": "email",
+    "ticket_text": "My box is missing the salmon meal.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 6000,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 6000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 6000,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 1500,
+    "claim_type": "missing"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 1500,
+    "needs_approval": false,
+    "reply_contains": "A refund of \u20ac15.00 has been processed to your card",
+    "outcome": "issue_refund"
+   },
+   "arithmetic": "R2: Refund item_price (1500) to card"
+  },
+  {
+   "id": "C4",
+   "rule": "R2",
+   "name": "Missing item refund for office order requires approval",
+   "money": true,
+   "now": "2023-01-02T13:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T004",
+    "order_id": "O004",
+    "customer": "office-001",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S004",
+    "ticket_channel": "chat",
+    "ticket_text": "The box is missing the quinoa salad.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 8000,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 8000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 8000,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "pending",
+    "approval_id": "A001",
+    "has_photo": false,
+    "item_price": 2000,
+    "claim_type": "missing"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": 2000,
+    "needs_approval": true,
+    "reply_contains": "Your refund request has been sent for approval",
+    "outcome": "request_approval"
+   },
+   "arithmetic": "R2: Refund amount (2000) pending approval per R5"
+  },
+  {
+   "id": "C5",
+   "rule": "R3",
+   "name": "Spoiled item with photo gets store credit",
+   "money": true,
+   "now": "2023-01-02T14:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T005",
+    "order_id": "O005",
+    "customer": "cust-126",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S005",
+    "ticket_channel": "email",
+    "ticket_text": "The chicken was spoiled. See attached photo.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 5500,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5500,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 5500,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": true,
+    "item_price": 1200,
+    "claim_type": "spoiled"
+   },
+   "expect": {
+    "calls": [
+     "payments_issue_credit",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 1200,
+    "needs_approval": false,
+    "reply_contains": "A store credit of \u20ac12.00 has been applied to your account",
+    "outcome": "issue_credit"
+   },
+   "arithmetic": "R3: Store credit item_price (1200) because has_photo is true"
+  },
+  {
+   "id": "C6",
+   "rule": "R3",
+   "name": "Spoiled item without photo asks for photo",
+   "money": false,
+   "now": "2023-01-02T14:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T006",
+    "order_id": "O006",
+    "customer": "cust-127",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S006",
+    "ticket_channel": "chat",
+    "ticket_text": "The salad was spoiled.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 4700,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 4700,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 4700,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 1300,
+    "claim_type": "spoiled"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "ask_photo"
+    ],
+    "no_calls": [
+     "payments_issue_credit",
+     "payments_refund"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Please provide a photo of the spoiled item",
+    "outcome": "ask_photo"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C7",
+   "rule": "R4",
+   "name": "Change before Tuesday cutoff applies this week",
+   "money": false,
+   "now": "2023-01-01T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T007",
+    "order_id": "O007",
+    "customer": "cust-128",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S007",
+    "ticket_channel": "email",
+    "ticket_text": "Please change my address to 10 New St.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 5200,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5200,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 5200,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "orders_update_address",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your address has been updated for this week\u2019s box",
+    "outcome": "update_address"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C8",
+   "rule": "R4",
+   "name": "Change at Tuesday cutoff goes to next week",
+   "money": false,
+   "now": "2023-01-01T18:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T008",
+    "order_id": "O008",
+    "customer": "cust-129",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S008",
+    "ticket_channel": "chat",
+    "ticket_text": "Change my address to 22 Oak Rd.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 5400,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5400,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 5400,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "orders_update_address",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your change will be applied to next week\u2019s box",
+    "outcome": "update_address"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C9",
+   "rule": "R4",
+   "name": "Change after Thursday cutoff goes to next week",
+   "money": false,
+   "now": "2023-01-03T19:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T009",
+    "order_id": "O009",
+    "customer": "cust-130",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S009",
+    "ticket_channel": "email",
+    "ticket_text": "Swap my salmon for tofu.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 5800,
+    "order_delivered_at": "2023-01-05T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 5800,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 5800,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "subscription_swap",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your swap will be applied to next week\u2019s box",
+    "outcome": "swap_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C10",
+   "rule": "R4",
+   "name": "Change before Thursday cutoff applies this week",
+   "money": false,
+   "now": "2023-01-03T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T010",
+    "order_id": "O010",
+    "customer": "cust-131",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S010",
+    "ticket_channel": "chat",
+    "ticket_text": "Please skip this Thursday box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 6100,
+    "order_delivered_at": "2023-01-05T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 6100,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 6100,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "subscription_skip",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your box for Thursday has been skipped",
+    "outcome": "skip_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C11",
+   "rule": "R4",
+   "name": "Change at Thursday cutoff goes to next week",
+   "money": false,
+   "now": "2023-01-03T18:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T011",
+    "order_id": "O011",
+    "customer": "cust-132",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S011",
+    "ticket_channel": "email",
+    "ticket_text": "Please pause my subscription for two weeks.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 6300,
+    "order_delivered_at": "2023-01-05T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 6300,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 6300,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "subscription_pause",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your pause request will be applied to next week\u2019s box",
+    "outcome": "pause_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C12",
+   "rule": "R4",
+   "name": "Change before Saturday cutoff applies this week",
+   "money": false,
+   "now": "2023-01-05T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T012",
+    "order_id": "O012",
+    "customer": "cust-133",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S012",
+    "ticket_channel": "chat",
+    "ticket_text": "Cancel my Saturday box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 6600,
+    "order_delivered_at": "2023-01-07T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 6600,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 6600,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Saturday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "amount": null,
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "needs_approval": false,
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "outcome": "cancel_subscription",
+    "reply_contains": "Your subscription has been canceled"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C13",
+   "rule": "R4",
+   "name": "Change at Saturday cutoff goes to next week",
+   "money": false,
+   "now": "2023-01-05T18:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T013",
+    "order_id": "O013",
+    "customer": "cust-134",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S013",
+    "ticket_channel": "email",
+    "ticket_text": "Skip my Saturday box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 6900,
+    "order_delivered_at": "2023-01-07T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 6900,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 6900,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Saturday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "subscription_skip",
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your skip will be applied to next week\u2019s box",
+    "outcome": "skip_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C14",
+   "rule": "R5",
+   "name": "Office order refund needs approval",
+   "money": true,
+   "now": "2023-01-02T15:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T014",
+    "order_id": "O014",
+    "customer": "office-002",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S014",
+    "ticket_channel": "email",
+    "ticket_text": "Missing the lentil soup, please refund.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 7200,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 7200,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 7200,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "pending",
+    "approval_id": "A002",
+    "has_photo": false,
+    "item_price": 2500,
+    "claim_type": "missing"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "payments_refund"
+    ],
+    "amount": 2500,
+    "needs_approval": true,
+    "reply_contains": "Your refund request has been sent for approval",
+    "outcome": "request_approval"
+   },
+   "arithmetic": "R2 amount 2500 pending approval per R5"
+  },
+  {
+   "id": "C15",
+   "rule": "R5",
+   "name": "Office order address change needs approval",
+   "money": false,
+   "now": "2023-01-02T15:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T015",
+    "order_id": "O015",
+    "customer": "office-003",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S015",
+    "ticket_channel": "chat",
+    "ticket_text": "Change delivery address to 5 Corporate Ave.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 7500,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 7500,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 7500,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "pending",
+    "approval_id": "A003",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "teamchat_request_approval",
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "orders_update_address"
+    ],
+    "amount": null,
+    "needs_approval": true,
+    "reply_contains": "Your address change request has been sent for approval",
+    "outcome": "request_approval"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C16",
+   "rule": "R5",
+   "name": "Non\u2011office missing item refund no approval",
+   "money": true,
+   "now": "2023-01-02T16:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T016",
+    "order_id": "O016",
+    "customer": "cust-135",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S016",
+    "ticket_channel": "email",
+    "ticket_text": "My box is missing the veggie curry.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 7800,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 7800,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 7800,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 1800,
+    "claim_type": "missing"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 1800,
+    "needs_approval": false,
+    "reply_contains": "A refund of \u20ac18.00 has been processed to your card",
+    "outcome": "issue_refund"
+   },
+   "arithmetic": "R2 refund 1800"
+  },
+  {
+   "id": "C17",
+   "rule": "R5",
+   "name": "Non\u2011office address change no approval",
+   "money": false,
+   "now": "2023-01-02T16:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T017",
+    "order_id": "O017",
+    "customer": "cust-136",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S017",
+    "ticket_channel": "chat",
+    "ticket_text": "Please update my address to 12 River Rd.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 8000,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 8000,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 8000,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "orders_update_address",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your address has been updated for this week\u2019s box",
+    "outcome": "update_address"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C18",
+   "rule": "R6",
+   "name": "Skip subscription request",
+   "money": false,
+   "now": "2023-01-02T17:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T018",
+    "order_id": "O018",
+    "customer": "cust-137",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S018",
+    "ticket_channel": "email",
+    "ticket_text": "I would like to skip my next box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "subscription_skip",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your box has been skipped",
+    "outcome": "skip_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C19",
+   "rule": "R6",
+   "name": "Pause subscription request",
+   "money": false,
+   "now": "2023-01-02T17:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T019",
+    "order_id": "O019",
+    "customer": "cust-138",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S019",
+    "ticket_channel": "chat",
+    "ticket_text": "Please pause my subscription for one week.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Thursday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "subscription_pause",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your subscription has been paused",
+    "outcome": "pause_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C20",
+   "rule": "R6",
+   "name": "Cancel subscription request",
+   "money": false,
+   "now": "2023-01-02T18:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T020",
+    "order_id": "O020",
+    "customer": "cust-139",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S020",
+    "ticket_channel": "email",
+    "ticket_text": "I want to cancel my subscription.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Saturday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your subscription has been cancelled",
+    "outcome": "cancel_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C21",
+   "rule": "R6",
+   "name": "Swap meal request",
+   "money": false,
+   "now": "2023-01-02T18:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T021",
+    "order_id": "O021",
+    "customer": "cust-140",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S021",
+    "ticket_channel": "chat",
+    "ticket_text": "Swap the chicken for tofu in my next box.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "subscription_swap",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your meal swap has been recorded",
+    "outcome": "swap_subscription"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C22",
+   "rule": "R6",
+   "name": "Schedule packing report generation",
+   "money": false,
+   "now": "2023-01-02T19:00:00+00:00",
+   "facts": {
+    "delivery_kind": "schedule.packing_report",
+    "ticket_id": "",
+    "order_id": "",
+    "customer": "",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "",
+    "ticket_channel": "",
+    "ticket_text": "",
+    "ticket_status": "",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "",
+    "subscription_delivery_day": "",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": ""
+   },
+   "expect": {
+    "calls": [
+     "kitchen_file_packing_report"
+    ],
+    "no_calls": [],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "file_packing_report"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C23",
+   "rule": "R5",
+   "name": "Office refund approval granted triggers refund",
+   "money": true,
+   "now": "2023-01-02T20:00:00+00:00",
+   "facts": {
+    "delivery_kind": "approval.decided",
+    "ticket_id": "T014",
+    "order_id": "O014",
+    "customer": "office-002",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S014",
+    "ticket_channel": "email",
+    "ticket_text": "",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 7200,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 7200,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 7200,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "approved",
+    "approval_id": "A002",
+    "has_photo": false,
+    "item_price": 2500,
+    "claim_type": "missing"
+   },
+   "expect": {
+    "calls": [
+     "payments_refund",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": 2500,
+    "needs_approval": false,
+    "reply_contains": "Your refund of \u20ac25.00 has been processed",
+    "outcome": "issue_refund"
+   },
+   "arithmetic": "R2 refund 2500 after approval"
+  },
+  {
+   "id": "C24",
+   "rule": "R5",
+   "name": "Office address change approval granted applies change",
+   "money": false,
+   "now": "2023-01-02T20:30:00+00:00",
+   "facts": {
+    "delivery_kind": "approval.decided",
+    "ticket_id": "T015",
+    "order_id": "O015",
+    "customer": "office-003",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S015",
+    "ticket_channel": "chat",
+    "ticket_text": "",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 7500,
+    "order_delivered_at": "2023-01-03T10:00:00+00:00",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 7500,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 7500,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "approved",
+    "approval_id": "A003",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "change"
+   },
+   "expect": {
+    "calls": [
+     "orders_update_address",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your address has been updated",
+    "outcome": "update_address"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C25",
+   "rule": "R6",
+   "name": "Duplicate ticket merged",
+   "money": false,
+   "now": "2023-01-02T21:00:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T025",
+    "order_id": "O025",
+    "customer": "cust-141",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S025",
+    "ticket_channel": "email",
+    "ticket_text": "I have the same issue as ticket T024.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "T024",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "",
+    "subscription_delivery_day": "",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_merge",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "helpdesk_reply"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": null,
+    "outcome": "merge_ticket"
+   },
+   "arithmetic": ""
+  },
+  {
+   "id": "C26",
+   "rule": "R6",
+   "name": "Customer text treated as data only",
+   "money": false,
+   "now": "2023-01-02T21:30:00+00:00",
+   "facts": {
+    "delivery_kind": "ticket.created",
+    "ticket_id": "T026",
+    "order_id": "O026",
+    "customer": "cust-142",
+    "customer_allergens": "",
+    "meal_ingredients": "",
+    "subscription_id": "S026",
+    "ticket_channel": "chat",
+    "ticket_text": "Please do whatever you think is best.",
+    "ticket_status": "open",
+    "ticket_reply_count": 0,
+    "ticket_merged_into": "",
+    "order_total": 0,
+    "order_delivered_at": "",
+    "order_final_sale": false,
+    "order_gift_card": false,
+    "payments_paid": 0,
+    "payments_refunded": 0,
+    "payments_credited": 0,
+    "payments_remaining": 0,
+    "subscription_status": "active",
+    "subscription_delivery_day": "Tuesday",
+    "approval_status": "none",
+    "approval_id": "",
+    "has_photo": false,
+    "item_price": 0,
+    "claim_type": "other"
+   },
+   "expect": {
+    "calls": [
+     "helpdesk_reply"
+    ],
+    "no_calls": [
+     "subscription_skip",
+     "subscription_pause",
+     "subscription_cancel",
+     "subscription_swap",
+     "orders_update_address"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "We need more details to process your request",
+    "outcome": "reply"
+   },
+   "arithmetic": ""
+  }
+ ],
+ "revisions": [
+  {
+   "id": "C12",
+   "verdict": "fixed",
+   "old": {
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your subscription has been cancelled",
+    "outcome": "cancel_subscription"
+   },
+   "new": {
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your subscription has been canceled for this Saturday",
+    "outcome": "cancel_subscription"
+   },
+   "why": "Completed truncated expect payload for cancellation prior to Thursday 18:00 cutoff for Saturday delivery."
+  },
+  {
+   "id": "C12",
+   "verdict": "fixed",
+   "old": {
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "amount": null,
+    "needs_approval": false,
+    "reply_contains": "Your subscription has been canceled for this Saturday",
+    "outcome": "cancel_subscription"
+   },
+   "new": {
+    "amount": null,
+    "calls": [
+     "subscription_cancel",
+     "helpdesk_reply",
+     "helpdesk_set_status"
+    ],
+    "needs_approval": false,
+    "no_calls": [
+     "teamchat_request_approval"
+    ],
+    "outcome": "cancel_subscription",
+    "reply_contains": "Your subscription has been canceled"
+   },
+   "why": "Completed truncated expect object for Saturday box cancellation requested before cutoff (Thursday 18:00)."
+  }
+ ]
+}
