@@ -1,0 +1,233 @@
+{
+ "mutants": 15,
+ "caught": 15,
+ "details": [
+  {
+   "kind": "compare",
+   "bug": "line 28: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 28: LtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 436: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 465: Lt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 495: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 500: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C4",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 500: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 501: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 503: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 635: Lt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 665: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 668: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "refund_approval_threshold: 30000 -> 60000",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "missing_item_approval_threshold: 2000 -> 4000",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "missing_item_claim_window_days: 7 -> 14",
+   "caught": true,
+   "caught_by": [
+    "C1",
+    "C2",
+    "C6",
+    "C10",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C26"
+   ]
+  }
+ ]
+}
