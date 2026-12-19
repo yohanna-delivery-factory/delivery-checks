@@ -1,60 +1,46 @@
 {
- "mutants": 9,
- "caught": 9,
+ "mutants": 8,
+ "caught": 8,
  "details": [
   {
    "kind": "compare",
-   "bug": "line 119: GtE flipped",
+   "bug": "line 250: Gt flipped",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
+    "C9"
    ]
   },
   {
    "kind": "compare",
-   "bug": "line 164: GtE flipped",
+   "bug": "line 296: Gt flipped",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
+    "C9"
    ]
   },
   {
    "kind": "compare",
-   "bug": "line 182: LtE flipped",
+   "bug": "line 447: GtE flipped",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
+    "C9"
    ]
   },
   {
    "kind": "compare",
-   "bug": "line 366: GtE flipped",
+   "bug": "line 522: GtE flipped",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
+    "C9"
    ]
   },
   {
    "kind": "compare",
-   "bug": "line 482: GtE flipped",
+   "bug": "line 939: Gt flipped",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
-   ]
-  },
-  {
-   "kind": "compare",
-   "bug": "line 516: Gt flipped",
-   "caught": true,
-   "caught_by": [
-    "C13",
-    "C22",
-    "C23"
+    "C7",
+    "C9"
    ]
   },
   {
@@ -62,20 +48,16 @@
    "bug": "refund_approval_threshold: 30000 -> 60000",
    "caught": true,
    "caught_by": [
-    "C7",
-    "C13",
-    "C22",
-    "C23"
+    "C9"
    ]
   },
   {
    "kind": "policy",
-   "bug": "missing_claim_window_days: 7 -> 14",
+   "bug": "missing_item_claim_window: 7 -> 14",
    "caught": true,
    "caught_by": [
-    "C10",
-    "C13",
-    "C22"
+    "C9",
+    "C12"
    ]
   },
   {
@@ -83,8 +65,7 @@
    "bug": "_learn: 5 -> 10",
    "caught": true,
    "caught_by": [
-    "C13",
-    "C22"
+    "C9"
    ]
   }
  ]
