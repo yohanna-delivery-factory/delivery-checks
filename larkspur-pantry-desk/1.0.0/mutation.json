@@ -1,0 +1,191 @@
+{
+ "mutants": 16,
+ "caught": 16,
+ "details": [
+  {
+   "kind": "compare",
+   "bug": "line 107: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 140: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 142: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 190: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 347: Gt flipped",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C14",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 515: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 515: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 517: LtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 521: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 521: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 525: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "compare",
+   "bug": "line 525: GtE flipped",
+   "caught": true,
+   "caught_by": [
+    "C4",
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "tuesday_cutoff_hour: 18 -> 36",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "thursday_cutoff_hour: 18 -> 36",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "saturday_cutoff_hour: 18 -> 36",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C15",
+    "C20"
+   ]
+  },
+  {
+   "kind": "policy",
+   "bug": "large_refund_threshold: 30000 -> 60000",
+   "caught": true,
+   "caught_by": [
+    "C6",
+    "C8",
+    "C14",
+    "C15",
+    "C20"
+   ]
+  }
+ ]
+}
